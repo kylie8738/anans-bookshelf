@@ -1,0 +1,51 @@
+/* Picture book page: 1920 x 1080. A wide scene on top (700 high), a rule, up to two short lines below.
+   Ink #262320, paper #FFF6E3, red #D42C18 for the word being learned, sun yellow #FFD34E for the word card.
+   Same layout as 《轮子去哪儿了？》. */
+.page { position: relative; width: 1920px; height: 1080px; overflow: hidden; flex: none;
+  background: #FFF6E3; color: #262320; font-family: 'Noto Sans SC', Arial, sans-serif; }
+.page .scene { position: absolute; left: 0; top: 0; width: 1920px; height: 700px; display: block; }
+.page .rule { position: absolute; left: 0; top: 700px; width: 1920px; height: 10px; background: #262320; }
+.page .story { position: absolute; left: 128px; right: 128px; top: 748px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.page .line { font-size: 64px; font-weight: 500; line-height: 1.4; text-align: center; margin: 0; }
+.page .lz { color: #D42C18; font-weight: 900; }
+.page .pg { position: absolute; right: 128px; bottom: 56px; font-size: 28px; font-weight: 500; color: #6A6259; }
+.page .title { font-size: 120px; font-weight: 900; line-height: 1.1; text-align: center; margin: 0; }
+.page .sub { font-size: 40px; font-weight: 500; line-height: 1.4; text-align: center; color: #4A443D; margin: 8px 0 0; }
+.page.card { background: #FFD34E; }
+.page.card .pic { position: absolute; left: 160px; top: 230px; width: 620px; height: 620px; }
+.page.card .word { position: absolute; left: 860px; top: 150px; width: 960px; font-size: 520px; font-weight: 900; line-height: 1; margin: 0; text-align: center; }
+.page.card .word.two { font-size: 400px; top: 210px; }
+.page.card .ask { position: absolute; left: 860px; top: 760px; width: 960px; font-size: 48px; font-weight: 500; line-height: 1.4; text-align: center; margin: 0; }
+.note { display: none; }
+
+/* PDF tools: every page on its own sheet */
+body.print { margin: 0; background: #FFF6E3; }
+body.print .page { page-break-after: always; break-after: page; }
+@page { size: 1920px 1080px; margin: 0; }
+
+/* reader: pages side by side in a native scroller, each scaled to fit (--s set by script) */
+body.reading { overflow: hidden; }
+.reader { position: fixed; inset: 0; z-index: 10; background: #2B2724; }
+.reader .track { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: none; }
+.reader .track::-webkit-scrollbar { display: none; }
+.reader .slot { flex: 0 0 100%; min-width: 0; height: 100%; position: relative; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+.reader .slot .page { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--s, 0.4)); }
+.reader .btn { position: absolute; width: 56px; height: 56px; border-radius: 50%; border: 3px solid #262320;
+  background: #FFF6E3; color: #262320; display: grid; place-items: center; cursor: pointer; padding: 0; z-index: 2;
+  box-shadow: 0 3px 0 #262320; }
+.reader .btn svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.reader .btn:focus-visible { outline: 3px solid #FFD34E; outline-offset: 3px; }
+.reader .btn:disabled { opacity: 0; pointer-events: none; }
+.reader .home { left: 14px; top: 14px; width: 64px; height: 64px; background: #FFD34E; }
+.reader .home svg { width: 32px; height: 32px; fill: currentColor; stroke: none; }
+.reader .tipbtn { right: 14px; top: 14px; width: 44px; height: 44px; opacity: .75; box-shadow: none; }
+.reader .tipbtn svg { width: 22px; height: 22px; }
+.reader .side { top: 50%; margin-top: -28px; }
+.reader .prev { left: 14px; } .reader .next { right: 14px; }
+.reader .tipbox { position: absolute; right: 14px; top: 68px; max-width: min(420px, calc(100% - 28px)); z-index: 3;
+  background: #FFFFFF; color: #262320; border: 3px solid #262320; border-radius: 16px; padding: 12px 16px;
+  font: 500 18px/1.5 'Noto Sans SC', sans-serif; }
+.reader .count { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; color: #FFF6E3;
+  font: 500 14px 'Noto Sans SC', sans-serif; opacity: .7; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .reader .track { scroll-behavior: auto; } }
