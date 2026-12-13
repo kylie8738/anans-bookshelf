@@ -1,0 +1,192 @@
+/* 《回家》 安安认字绘本 · 新词：回家  (故事: docs/十个新故事.md 第 8 个)
+   婆婆、安安、玲玲，最后爸爸妈妈。玲玲追蝴蝶走丢，安安在雾里听铃声找到妹妹。 */
+(function () {
+  const S = Scenes;
+  const A = (key, o) => S.actor(key, o);
+  const G = 560; // ground line
+  const INK = '#262320';
+  const DUSK = '#3E5285', DUSK_GRASS = '#5E8F4E';
+
+  // ---------- park ----------
+  const trees = (list) => list.map(([x, s]) => S.tree(x, G, s)).join('');
+  // a park clock on a pole, showing five o'clock
+  const clock = (x, base, s = 1) => {
+    const cy = base - 270 * s, r = 62 * s;
+    const t = (150 - 90) * Math.PI / 180; // hour hand at 5
+    return `<rect x="${x - 10 * s}" y="${cy}" width="${20 * s}" height="${270 * s}" fill="#6E6964" stroke="${INK}" stroke-width="6"/>` +
+      `<circle cx="${x}" cy="${cy}" r="${r}" fill="#FFFFFF" stroke="${INK}" stroke-width="8"/>` +
+      [0, 90, 180, 270].map(a => { const u = a * Math.PI / 180; return `<circle cx="${x + Math.cos(u) * r * 0.75}" cy="${cy + Math.sin(u) * r * 0.75}" r="${4 * s}" fill="${INK}"/>`; }).join('') +
+      `<line x1="${x}" y1="${cy}" x2="${x}" y2="${cy - r * 0.72}" stroke="${INK}" stroke-width="${7 * s}" stroke-linecap="round"/>` +
+      `<line x1="${x}" y1="${cy}" x2="${x + Math.cos(t) * r * 0.5}" y2="${cy + Math.sin(t) * r * 0.5}" stroke="#E0352B" stroke-width="${9 * s}" stroke-linecap="round"/>` +
+      `<circle cx="${x}" cy="${cy}" r="${7 * s}" fill="${INK}"/>`;
+  };
+  // a butterfly; (x, y) = its body
+  const butterfly = (x, y, s = 1, rot = -10) =>
+    `<g transform="rotate(${rot} ${x} ${y})">` +
+    [-1, 1].map(d =>
+      `<ellipse cx="${x + d * 30 * s}" cy="${y - 20 * s}" rx="${30 * s}" ry="${24 * s}" fill="#F2B630" stroke="${INK}" stroke-width="5" transform="rotate(${d * 25} ${x + d * 30 * s} ${y - 20 * s})"/>` +
+      `<ellipse cx="${x + d * 22 * s}" cy="${y + 16 * s}" rx="${20 * s}" ry="${16 * s}" fill="#B57EDC" stroke="${INK}" stroke-width="5"/>` +
+      `<circle cx="${x + d * 32 * s}" cy="${y - 22 * s}" r="${7 * s}" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>` +
+      `<path d="M ${x} ${y - 24 * s} q ${d * 6 * s} ${-20 * s} ${d * 18 * s} ${-26 * s}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`).join('') +
+    `<ellipse cx="${x}" cy="${y}" rx="${8 * s}" ry="${28 * s}" fill="${INK}"/></g>`;
+  const PARK_TREES = [[120, 1.2], [560, 1], [1480, 1.1], [1840, 1.25]], OPEN_TREES = [[120, 1.2], [1480, 1.1], [1840, 1.25]];
+  const park = (extra = '', sky = S.sky() + S.sun(1780, 100, 52) + S.cloud(1000, 90, 0.8), list = PARK_TREES) =>
+    sky + S.flat(G) + trees(list) + extra;
+
+  // ---------- fog ----------
+  const wave = (y, amp = 20) => {
+    const p = []; for (let x = -40; x <= 1960; x += 120) p.push(`Q ${x + 60} ${y - amp} ${x + 120} ${y}`);
+    return `M -40 ${y} ` + p.join(' ');
+  };
+  // white fog over everything drawn so far (draw characters after it so they can still be seen)
+  const fog = (o = 0.55) => `<rect x="0" y="0" width="1920" height="700" fill="#FFFFFF" opacity="${o}"/>` +
+    [[230, 0.5], [420, 0.55]].map(([y, op]) => `<path d="${wave(y)} V ${y + 110} H -40 Z" fill="#FFFFFF" opacity="${op}"/>`).join('');
+  // a low band of fog in front of the wheels
+  const fogFront = (y = G - 26, o = 0.6) => `<path d="${wave(y, 26)} V 720 H -40 Z" fill="#FFFFFF" opacity="${o}"/>`;
+  // a thought bubble at (x, y) with a little house inside, little circles going down to (fx, fy)
+  const thinkHome = (x, y, fx, fy) =>
+    [0.25, 0.55].map((k, i) => `<circle cx="${fx + (x - 150 - fx) * k}" cy="${fy + (y + 60 - fy) * k}" r="${12 + i * 8}" fill="#FFFFFF" stroke="${INK}" stroke-width="6"/>`).join('') +
+    `<ellipse cx="${x}" cy="${y}" rx="200" ry="130" fill="#FFFFFF" stroke="${INK}" stroke-width="7"/>` +
+    S.house(x, y + 90, 0.5) + `<rect x="${x - 55}" y="${y + 15}" width="35" height="30" rx="3" fill="#FFE27A"/>`;
+  // 婆婆's headlights: a soft cone from her lamp to the side of the picture at x = toX
+  const lights = (o, toX, top = 300, bottom = 700) => {
+    const l = S.at('popo', o, 'lamp');
+    return `<path d="M ${l.x} ${l.y - 14} L ${toX} ${top} L ${toX} ${bottom} L ${l.x} ${l.y + 14} Z" fill="#FFF0B0" opacity=".5"/>` +
+      `<circle cx="${l.x}" cy="${l.y}" r="40" fill="#FFF3B0" opacity=".7"/>`;
+  };
+  // home: a house on a little green hill at the back, with its windows lit (draw before S.flat)
+  const home = (x, s = 1, hh = 120) => {
+    const b = G - hh;
+    return `<path d="M ${x - 520} ${G + 10} Q ${x - 300} ${b - 10} ${x} ${b} Q ${x + 300} ${b - 10} ${x + 520} ${G + 10} Z" fill="${DUSK_GRASS}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>` +
+      S.house(x, b + 4, s) +
+      `<rect x="${x - 110 * s + 6}" y="${b + 4 - 150 * s + 6}" width="${70 * s - 12}" height="${60 * s - 12}" rx="4" fill="#FFE27A"/>` +
+      `<circle cx="${x + 30 * s}" cy="${b + 4 - 70 * s}" r="${7 * s}" fill="#FFE27A" stroke="${INK}" stroke-width="4"/>`;
+  };
+  const dusk = (extra = '') => S.sky(DUSK) + S.moon(1760, 110, 46) + S.stars([[300, 80], [700, 140, 0.8], [1250, 70], [1500, 150, 0.7]]) + extra;
+
+  const book = {
+    id: 'huijia',
+    title: '回家', word: '回家', sub: '安安和婆婆的故事　新词：回家',
+    cover: {
+      label: '傍晚，婆婆校车开着大灯在前面，安安挖掘机和玲玲小卡车跟在后面，排好队往亮着灯的家里开。',
+      scene: (() => {
+        const p = { cx: 1080, base: G, w: 520 };
+        return dusk(home(1650, 0.8) + S.flat(G, DUSK_GRASS) +
+          A('lingling', { cx: 210, base: G, w: 380 }) + A('anan', { cx: 610, base: G, w: 450 }) + A('popo', p));
+      })(),
+      note: '陪读提示：每次读到红色的“回家”，指一指这两个字，再指一指画面里亮着灯的家。'
+    },
+    pages: [
+      {
+        lines: ['安安和玲玲在公园玩，', '婆婆说：“五点回家哦。”'],
+        label: '公园里有大树和一个大钟，钟指着五点。婆婆校车对安安和玲玲说话，安安和玲玲看着婆婆。',
+        scene: park(clock(770, G, 1) +
+          A('popo', { cx: 370, base: G, w: 560 }) + A('anan', { cx: 1150, base: G, w: 520, flip: true }) + A('lingling', { cx: 1630, base: G, w: 440, flip: true })),
+        note: '指一指公园的钟：五点了吗？'
+      },
+      {
+        lines: ['玲玲追着一只蝴蝶，', '跑呀跑，跑远了。'],
+        label: '玲玲小卡车开心地追着前面的一只黄色蝴蝶，跑得很快。',
+        scene: park(A('lingling', { cx: 900, base: G, w: 500 }) + S.motion(600, 400, 0, 3, 120) + butterfly(1350, 230, 1.3), undefined, OPEN_TREES),
+        note: '蝴蝶在哪里？蝴蝶是什么颜色的？'
+      },
+      {
+        lines: ['起雾了，白白的，', '玲玲找不到回家的路。'],
+        label: '公园里起了白白的雾，大树都看不清了。玲玲小卡车在雾里，很担心。',
+        scene: park(fog(0.6) + A('lingling', { cx: 960, base: G, w: 500, expr: 'worried' }) + fogFront() +
+          S.sfx('?', 1310, 250, 120, 8)),
+        note: '雾是什么颜色的？在雾里能看清吗？'
+      },
+      {
+        lines: ['叮铃铃……叮铃铃……', '玲玲想回家。'],
+        label: '浓浓的雾里，玲玲很难过，摇着铃铛。她在想家里的小房子。',
+        scene: (() => {
+          const o = { cx: 760, base: G, w: 680, expr: 'sad' }, b = S.at('lingling', o, 'bell');
+          return park(fog(0.7) + A('lingling', o) + fogFront() +
+            S.sfx('叮铃铃……', b.x - 300, b.y - 40, 70, -6) + S.sfx('叮铃铃……', b.x - 330, b.y + 50, 54, -4, '#7A706A') +
+            thinkHome(1500, 190, b.x + 150, b.y + 30));
+        })(),
+        note: '玲玲在想什么？（家）'
+      },
+      {
+        lines: ['安安听见铃声：', '“玲玲，我带你回家！”'],
+        label: '安安挖掘机在雾里，听见远处小小的“叮铃铃”，往那边看。',
+        scene: park(fog(0.65) + A('anan', { cx: 700, base: G, w: 580, expr: 'surprised' }) + fogFront() +
+          S.sfx('叮铃铃', 1500, 280, 60, 6, '#8A817A')),
+        note: '铃声是谁的？'
+      },
+      {
+        lines: ['雾里看不清，安安有点怕，', '可是他没有停下来。'],
+        label: '浓浓的雾里，安安挖掘机有点害怕，在冒汗，但还在往前开。',
+        scene: (() => {
+          const o = { cx: 960, base: G, w: 600, expr: 'worried' }, h = S.at('anan', o, 'hat');
+          return park(fog(0.72) + A('anan', o) + S.motion(600, 400, 0, 3, 110) + fogFront(G - 30, 0.65) +
+            S.sweat(h.x + 150, h.y + 40, 1.4) + S.sweat(h.x + 190, h.y + 90, 1), undefined, OPEN_TREES);
+        })(),
+        note: '安安怕吗？他停下来了吗？'
+      },
+      {
+        lines: ['“玲玲，我在这里！', '我们一起回家！”'],
+        label: '雾里，安安找到了玲玲。安安对着玲玲说话，玲玲转过来看见哥哥，很吃惊。',
+        scene: park(fog(0.55) + A('anan', { cx: 560, base: G, w: 560 }) + A('lingling', { cx: 1360, base: G, w: 460, flip: true, expr: 'surprised' }) + fogFront()),
+        note: '安安找到玲玲了吗？'
+      },
+      {
+        lines: ['找到玲玲了！', '安安带着妹妹回家。'],
+        label: '雾变薄了，安安在前面开，玲玲开心地跟在哥哥后面，头上有爱心。',
+        scene: park(fog(0.35) + A('lingling', { cx: 620, base: G, w: 450 }) + A('anan', { cx: 1240, base: G, w: 540 }) +
+          S.motion(330, 420, 0, 3, 90) + S.heart(940, 230, 1.1) + fogFront(G - 20, 0.45)),
+        note: '谁在前面？谁跟在后面？'
+      },
+      {
+        lines: ['嘀——婆婆按喇叭：', '“回家啦，跟着我的灯！”'],
+        label: '婆婆校车开着大灯来了，按着喇叭“嘀——”，灯光照着安安和玲玲。',
+        scene: (() => {
+          const p = { cx: 1450, base: G, w: 580, flip: true }, l = S.at('popo', p, 'lamp');
+          return park(fog(0.4) + lights(p, -20, 280, 700) + A('lingling', { cx: 280, base: G, w: 420 }) + A('anan', { cx: 760, base: G, w: 500 }) +
+            A('popo', p) + S.sfx('嘀——', l.x + 140, 220, 90, -4));
+        })(),
+        note: '学一学喇叭声：“嘀——”'
+      },
+      {
+        lines: ['一辆，两辆，三辆，', '大家排好队回家。'],
+        label: '傍晚，玲玲、安安、婆婆排成一队往右开，头上是数字 1、2、3，婆婆的大灯照着前面的路。',
+        scene: (() => {
+          const p = { cx: 1340, base: G, w: 540 };
+          return park(lights(p, 1940, 330, 700) +
+            A('lingling', { cx: 250, base: G, w: 400 }) + A('anan', { cx: 760, base: G, w: 470 }) + A('popo', p) +
+            S.numberTag(1, 250, 150) + S.numberTag(2, 700, 150) + S.numberTag(3, 1300, 150),
+            S.sky(S.colors.evening) + S.sun(1640, 110, 56, '#FF8A3D') + S.cloud(470, 80, 0.8));
+        })(),
+        note: '一起数：一辆、两辆、三辆。'
+      },
+      {
+        lines: ['回家了！家里的灯亮着，', '爸爸妈妈在等。'],
+        label: '天黑了，小山上的家窗户亮着灯。婆婆、安安、玲玲开回来了，桂桂爸爸和韵韵妈妈在家门前等着。',
+        scene: dusk(home(960, 0.85, 170) + S.flat(G, DUSK_GRASS) +
+          A('lingling', { cx: 170, base: G, w: 300 }) + A('anan', { cx: 510, base: G, w: 360 }) + A('popo', { cx: 920, base: G, w: 400 }) +
+          A('yunyun', { cx: 1340, base: G, w: 350, flip: true }) + A('guigui', { cx: 1700, base: G, w: 420, flip: true })),
+        note: '指一指：亮着灯的窗户在哪里？爸爸妈妈在哪里？'
+      },
+      {
+        lines: ['妈妈抱抱玲玲：', '“回家真好。”'],
+        label: '晚上在家门前，韵韵妈妈和玲玲靠在一起抱抱，头上有爱心。安安在旁边开心地看着。',
+        scene: dusk(home(380, 0.85) + S.flat(G, DUSK_GRASS) +
+          A('yunyun', { cx: 770, base: G, w: 460 }) + A('lingling', { cx: 1105, base: G, w: 420, flip: true }) +
+          A('anan', { cx: 1630, base: G, w: 470, flip: true }) +
+          S.heart(940, 200, 1.4) + S.heart(1060, 140, 0.9) + S.heart(840, 130, 0.8)),
+        note: '抱一抱孩子，一起说“回家真好”。'
+      }
+    ],
+    card: {
+      ask: '翻回去找一找：故事里有几个“回家”？',
+      note: '答案：正文里一共 10 个“回家”。',
+      pic: `<svg viewBox="0 0 620 620" xmlns="http://www.w3.org/2000/svg">
+        ${S.house(310, 560, 1.5)}
+        <rect x="152" y="342" width="91" height="76" rx="5" fill="#FFE27A"/>
+        <path d="M 20 562 H 600" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>
+      </svg>`
+    }
+  };
+  Book.define(book);
+})();
