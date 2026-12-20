@@ -1,5 +1,6 @@
-/* 《小鸟》 安安认字绘本 · 新词：小鸟  (故事: docs/十个新故事.md 第 6 个)
-   爷爷、安安、玲玲。大风把一只小鸟吹下鸟窝，安安用铲斗轻轻托起小鸟，玲玲陪着，爷爷的梯子帮忙送回鸟窝。 */
+/* 《小鸟》 可定制书架 · 新词：小鸟  (故事: docs/十个新故事.md 第 6 个)
+   用到的车：挖掘机、小卡车、消防车
+   {消}、{挖}、{卡}。大风把一只小鸟吹下鸟窝，{挖}用铲斗轻轻托起小鸟，{卡}陪着，{消}的梯子帮忙送回鸟窝。 */
 (function () {
   const S = Scenes;
   const A = (key, o) => S.actor(key, o);
@@ -86,31 +87,31 @@
     `<g transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${11 * s}" ry="${8 * s}" fill="${INK}" transform="rotate(-20 ${x} ${y})"/>` +
     `<path d="M ${x + 9 * s} ${y - 2 * s} V ${y - 40 * s} q ${12 * s} ${6 * s} ${16 * s} ${18 * s}" fill="none" stroke="${INK}" stroke-width="${5 * s}" stroke-linecap="round"/></g>`;
 
-  // 安安 stretching his long arm up: turn the whole arm around the shoulder (330, 196)
+  // {挖} stretching his long arm up: turn the whole arm around the shoulder (330, 196)
   const SHOULDER = [330, 196];
   const turn = ([x, y], deg) => {
     const t = -deg * Math.PI / 180, dx = x - SHOULDER[0], dy = y - SHOULDER[1];
     return [SHOULDER[0] + dx * Math.cos(t) - dy * Math.sin(t), SHOULDER[1] + dx * Math.sin(t) + dy * Math.cos(t)];
   };
   function ananUp(o, deg = 40) {
-    const svg = A('anan', o);
+    const svg = A('wajueji', o);
     const p = svg.indexOf('<line x1="350" y1="252"'), a = svg.indexOf('<path d="M 330 196 L 434 74'), b = svg.indexOf('<rect x="154" y="254"');
     if (p < 0 || a < p || b < a) return svg; // drawing changed: fall back to the normal arm
     // the arm turns up; the little piston is left out (it would stick out on its own)
     return svg.slice(0, p) + `<g transform="rotate(${-deg} ${SHOULDER[0]} ${SHOULDER[1]})">` + svg.slice(a, b) + '</g>' + svg.slice(b);
   }
   // the top of the raised bucket
-  const bucketUp = (o, deg = 40) => S.at('anan', o, turn([520, 196], deg));
+  const bucketUp = (o, deg = 40) => S.at('wajueji', o, turn([520, 196], deg));
   // where something rests in the (normal) bucket, like a little bed
-  const inBucket = (o) => S.at('anan', o, [506, 262]);
+  const inBucket = (o) => S.at('wajueji', o, [506, 262]);
   // the front of the bucket, drawn over the bird so it sits inside like in a little bed
   const cup = (o) => {
-    const q = (x, y) => { const p = S.at('anan', o, [x, y]); return p.x + ' ' + p.y; };
+    const q = (x, y) => { const p = S.at('wajueji', o, [x, y]); return p.x + ' ' + p.y; };
     return `<path d="M ${q(464, 238)} Q ${q(508, 258)} ${q(552, 236)} L ${q(548, 254)} Q ${q(536, 292)} ${q(488, 286)} L ${q(462, 264)} Z" fill="#9A958E" stroke="${INK}" stroke-width="${8 * o.w / 600}" stroke-linejoin="round"/>`;
   };
   const birdInBucket = (o, s, opts) => { const b = inBucket(o); return bird(b.x, b.y, s, opts) + cup(o); };
 
-  // 爷爷's ladder aimed at a point (tx, ty) in the scene
+  // {消}'s ladder aimed at a point (tx, ty) in the scene
   function ladderTo(o, tx, ty) {
     const k = o.w / 600;
     let X = (tx - (o.cx - o.w / 2)) / k; const Y = 330 - (o.base - ty) / k;
@@ -118,8 +119,8 @@
     const dx = X - 150, dy = 110 - Y;
     return Object.assign({}, o, { ladder: Math.atan2(dy, dx) * 180 / Math.PI, ladderLen: Math.hypot(dx, dy) });
   }
-  const tipOf = (o) => S.at('yeye', o, Cars.ladderTip(o.ladder, o.ladderLen));
-  const ladderFoot = (o) => S.at('yeye', o, [140, 122]);
+  const tipOf = (o) => S.at('xiaofangche', o, Cars.ladderTip(o.ladder, o.ladderLen));
+  const ladderFoot = (o) => S.at('xiaofangche', o, [140, 122]);
 
   // ---------- the standard tree scene: nest on the long branch ----------
   const TX = 1340, BX = 780, BY = 250, NS = 1.4;
@@ -132,14 +133,14 @@
 
   const book = {
     id: 'xiaoniao',
-    title: '小鸟', word: '小鸟', sub: '安安和爷爷的故事　新词：小鸟',
+    title: '小鸟', word: '小鸟', cars: ['wajueji', 'kache', 'xiaofangche'], sub: '{挖}和{消}的故事　新词：小鸟',
     cover: {
-      label: '一棵大树，树枝上有一个鸟窝，里面有两只黄色的小鸟，鸟妈妈在旁边。安安挖掘机的铲斗里托着一只小鸟，爷爷消防车和玲玲小卡车在旁边。',
+      label: '一棵大树，树枝上有一个鸟窝，里面有两只黄色的小鸟，鸟妈妈在旁边。{挖:车}的铲斗里托着一只小鸟，{消:车}和{卡:车}在旁边。',
       scene: (() => {
         const o = { cx: 700, base: G, w: 540 };
-        return treeScene(2, A('yeye', { cx: 250, base: G, w: 520 }) + A('anan', o) + birdInBucket(o, 1, { pose: 'happy' }) +
+        return treeScene(2, A('xiaofangche', { cx: 250, base: G, w: 520 }) + A('wajueji', o) + birdInBucket(o, 1, { pose: 'happy' }) +
           bird(NX - 280, NY - 20, 1.3, { mom: true, fly: true }) +
-          A('lingling', { cx: 1660, base: G, w: 430, flip: true }));
+          A('kache', { cx: 1660, base: G, w: 430, flip: true }));
       })(),
       note: '陪读提示：每次读到红色的“小鸟”，指一指这两个字，再找一找画面里的小鸟。'
     },
@@ -166,39 +167,39 @@
         note: '学一学小鸟叫：叽叽，叽叽！'
       },
       {
-        lines: ['玲玲停下来，', '轻轻地陪着小鸟。'],
-        label: '玲玲小卡车停在小鸟旁边，温柔地看着它，小鸟不那么害怕了。',
+        lines: ['{卡}停下来，', '轻轻地陪着小鸟。'],
+        label: '{卡:车}停在小鸟旁边，温柔地看着它，小鸟不那么害怕了。',
         scene: (() => {
           const bx = 960;
-          return treeScene(2, A('lingling', { cx: 1240, base: G, w: 470, flip: true }) +
+          return treeScene(2, A('kache', { cx: 1240, base: G, w: 470, flip: true }) +
             bird(bx, G + 40, 1.6, { pose: 'look' }) + grass([[bx - 120, G + 30, 1.2], [bx + 70, G + 46, 1.1]]) +
             S.heart(1060, 380, 1.1), 'look');
         })(),
-        note: '玲玲是怎么陪小鸟的？轻轻地，不吵它。'
+        note: '{卡}是怎么陪小鸟的？轻轻地，不吵它。'
       },
       {
-        lines: ['安安说：“小鸟别怕，', '我送你回家。”'],
-        label: '安安挖掘机开过来，低下头对草地上的小鸟说话，小鸟抬头看着安安。玲玲在旁边。',
+        lines: ['{挖}说：“小鸟别怕，', '我送你回家。”'],
+        label: '{挖:车}开过来，低下头对草地上的小鸟说话，小鸟抬头看着{挖}。{卡}在旁边。',
         scene: (() => {
-          const o = { cx: 520, base: G, w: 560 }, b = S.at('anan', o, 'bucket');
-          return treeScene(2, A('anan', o) + bird(b.x + 150, G + 40, 1.6, { pose: 'look', flip: true }) +
-            A('lingling', { cx: 1640, base: G, w: 460, flip: true }), 'look');
+          const o = { cx: 520, base: G, w: 560 }, b = S.at('wajueji', o, 'bucket');
+          return treeScene(2, A('wajueji', o) + bird(b.x + 150, G + 40, 1.6, { pose: 'look', flip: true }) +
+            A('kache', { cx: 1640, base: G, w: 460, flip: true }), 'look');
         })(),
-        note: '学一学安安说话：小鸟别怕！'
+        note: '学一学{挖}说话：小鸟别怕！'
       },
       {
-        lines: ['安安用铲斗，', '像小床一样托起小鸟。'],
-        label: '小鸟安安稳稳地坐在安安的铲斗里，像躺在小床上，安安开心地笑。',
+        lines: ['{挖}用铲斗，', '像小床一样托起小鸟。'],
+        label: '小鸟{挖}稳稳地坐在{挖}的铲斗里，像躺在小床上，{挖}开心地笑。',
         scene: (() => {
           const o = { cx: 520, base: G, w: 640 }, b = inBucket(o);
-          return treeScene(2, A('anan', o) + birdInBucket(o, 1.2, { pose: 'happy' }) + S.heart(b.x + 70, b.y - 110, 1) +
-            A('lingling', { cx: 1640, base: G, w: 470, flip: true }));
+          return treeScene(2, A('wajueji', o) + birdInBucket(o, 1.2, { pose: 'happy' }) + S.heart(b.x + 70, b.y - 110, 1) +
+            A('kache', { cx: 1640, base: G, w: 470, flip: true }));
         })(),
         note: '铲斗像什么？（小床）'
       },
       {
-        lines: ['可是鸟窝太高了，', '安安够不着。'],
-        label: '安安把长手臂举得高高的，铲斗里的小鸟离鸟窝还差好远，安安很着急。',
+        lines: ['可是鸟窝太高了，', '{挖}够不着。'],
+        label: '{挖}把长手臂举得高高的，铲斗里的小鸟离鸟窝还差好远，{挖}很着急。',
         scene: (() => {
           const o = { cx: 0, base: G, w: 500, expr: 'worried' };
           o.cx = NX - 300 - bucketUp(Object.assign(o, { cx: 0 })).x; const b = bucketUp(o);
@@ -209,25 +210,25 @@
         note: '鸟窝在上面，小鸟在下面，还差多远？'
       },
       {
-        lines: ['爷爷开来了：', '“哈哈，爷爷的梯子最长！”'],
-        label: '爷爷消防车从左边开过来，车顶有长长的梯子，笑得很开心。安安托着小鸟，转过身看爷爷。',
+        lines: ['{消}开来了：', '“哈哈，{消}的梯子最长！”'],
+        label: '{消:车}从左边开过来，车顶有长长的梯子，笑得很开心。{挖}托着小鸟，转过身看{消}。',
         scene: (() => {
-          const ye = { cx: 440, base: G, w: 600 }, si = S.at('yeye', ye, 'siren');
+          const ye = { cx: 440, base: G, w: 600 }, si = S.at('xiaofangche', ye, 'siren');
           const o = { cx: 1200, base: G, w: 520, flip: true };
-          return treeScene(2, A('yeye', ye) + S.motion(ye.cx - 250, 400, 0, 3, 70) + S.sfx('哈哈！', si.x + 10, si.y - 60, 92, -6) +
-            A('anan', o) + birdInBucket(o, 1, { pose: 'look', flip: true }), 'look');
+          return treeScene(2, A('xiaofangche', ye) + S.motion(ye.cx - 250, 400, 0, 3, 70) + S.sfx('哈哈！', si.x + 10, si.y - 60, 92, -6) +
+            A('wajueji', o) + birdInBucket(o, 1, { pose: 'look', flip: true }), 'look');
         })(),
         note: '谁的梯子最长？'
       },
       {
-        lines: ['安安扶着梯子，', '爷爷把小鸟送上去。'],
-        label: '爷爷的梯子升到鸟窝旁边，小鸟坐在梯子顶上。安安在后面用铲斗扶着梯子下面。',
+        lines: ['{挖}扶着梯子，', '{消}把小鸟送上去。'],
+        label: '{消}的梯子升到鸟窝旁边，小鸟坐在梯子顶上。{挖}在后面用铲斗扶着梯子下面。',
         scene: (() => {
           const ye = ladderTo(YE, NX - 110, NY + 30), f = ladderFoot(ye), t = tipOf(ye);
           const an = { cx: 0, base: G, w: 520 }; an.cx = f.x - bucketUp(Object.assign(an, { cx: 0 })).x;
-          return treeScene(2, A('yeye', ye) + ananUp(an) + bird(t.x - 6, t.y - 10, 1, { pose: 'happy' }) +
+          return treeScene(2, A('xiaofangche', ye) + ananUp(an) + bird(t.x - 6, t.y - 10, 1, { pose: 'happy' }) +
             S.heart(t.x - 90, t.y - 60, 0.9) +
-            A('lingling', { cx: 1660, base: G, w: 430, flip: true }), 'look');
+            A('kache', { cx: 1660, base: G, w: 430, flip: true }), 'look');
         })(),
         note: '小鸟坐在哪里？（梯子上）'
       },
@@ -235,30 +236,30 @@
         lines: ['小鸟回家了！', '鸟妈妈飞回来了。'],
         label: '鸟窝里又有三只小鸟了。橘色的鸟妈妈张开翅膀飞回来，大家在树下开心地看着。',
         scene: treeScene(3, bird(NX - 300, NY - 10, 1.4, { mom: true, fly: true }) + S.motion(NX - 380, NY - 60, 0, 3, 90) +
-          A('yeye', { cx: 330, base: G, w: 520 }) + A('anan', { cx: 820, base: G, w: 480 }) +
-          A('lingling', { cx: 1660, base: G, w: 420, flip: true }) + S.heart(NX - 10, NY - 120, 1)),
+          A('xiaofangche', { cx: 330, base: G, w: 520 }) + A('wajueji', { cx: 820, base: G, w: 480 }) +
+          A('kache', { cx: 1660, base: G, w: 420, flip: true }) + S.heart(NX - 10, NY - 120, 1)),
         note: '鸟窝里现在有几只小鸟？谁飞回来了？'
       },
       {
-        lines: ['叽叽叽！三只小鸟一起唱：', '谢谢安安，谢谢爷爷！'],
-        label: '三只小鸟在鸟窝里张嘴唱歌，鸟妈妈站在树枝上，空中有音符。爷爷和安安在树下笑。',
+        lines: ['叽叽叽！三只小鸟一起唱：', '谢谢{挖}，谢谢{消}！'],
+        label: '三只小鸟在鸟窝里张嘴唱歌，鸟妈妈站在树枝上，空中有音符。{消}和{挖}在树下笑。',
         scene: treeScene(3, bird(NX - 185, branchTop(TX, BX, BY, NX - 185) + 4, 1.2, { mom: true, pose: 'happy' }) +
           note(NX - 90, NY - 120, 1, -10) + note(NX + 10, NY - 150, 1.1, 10) + note(NX + 100, NY - 120, 0.9) +
           S.sfx('叽叽叽！', NX - 470, NY - 20, 84, -8) +
-          A('yeye', { cx: 300, base: G, w: 540 }) + A('anan', { cx: 780, base: G, w: 500 }) +
+          A('xiaofangche', { cx: 300, base: G, w: 540 }) + A('wajueji', { cx: 780, base: G, w: 500 }) +
           S.heart(560, 290, 1.1) + S.heart(1080, 380, 0.9), 'sing'),
         note: '一起唱：叽叽叽！谢谢！'
       },
       {
-        lines: ['第二天，小鸟飞下来，', '停在玲玲的铃铛上。'],
-        label: '第二天早上，一只小鸟飞下来，停在玲玲车顶的黄色铃铛上，玲玲开心地笑了。',
+        lines: ['第二天，小鸟飞下来，', '停在{卡}的铃铛上。'],
+        label: '第二天早上，一只小鸟飞下来，停在{卡}车顶的黄色铃铛上，{卡}开心地笑了。',
         scene: (() => {
-          const o = { cx: 960, base: G, w: 640 }, b = S.at('lingling', o, 'bell');
+          const o = { cx: 960, base: G, w: 640 }, b = S.at('kache', o, 'bell');
           return day(bigTree(1640, 1400, 230) + nest(1520, branchTop(1640, 1400, 230, 1520) - 22, 0.8, chicks(1520, branchTop(1640, 1400, 230, 1520) - 22, 0.8, 2)) +
-            grass([[300], [600, G + 90]]) + A('lingling', o) + bird(b.x, b.y - 6, 1.1, { pose: 'happy', flip: true }) +
+            grass([[300], [600, G + 90]]) + A('kache', o) + bird(b.x, b.y - 6, 1.1, { pose: 'happy', flip: true }) +
             S.motion(b.x + 90, b.y - 90, 30, 2, 70) + S.heart(b.x - 120, b.y - 50, 1));
         })(),
-        note: '小鸟停在哪里？指一指玲玲的铃铛。'
+        note: '小鸟停在哪里？指一指{卡}的铃铛。'
       }
     ],
     card: {

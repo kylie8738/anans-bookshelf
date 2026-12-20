@@ -1,5 +1,6 @@
-/* 《小猫》 安安认字绘本 · 新词：小猫  (故事: docs/十个新故事.md 第 5 个)
-   爷爷、安安、玲玲。小猫爬上大树下不来，安安够不着也不放弃，去找爷爷；调皮爷爷用长梯子救小猫。 */
+/* 《小猫》 可定制书架 · 新词：小猫  (故事: docs/十个新故事.md 第 5 个)
+   用到的车：挖掘机、小卡车、消防车
+   {消}、{挖}、{卡}。小猫爬上大树下不来，{挖}够不着也不放弃，去找{消}；调皮{消}用长梯子救小猫。 */
 (function () {
   const S = Scenes;
   const A = (key, o) => S.actor(key, o);
@@ -72,23 +73,23 @@
   const grass = (list) => list.map(([x, y = G + 50]) =>
     `<path d="M ${x} ${y} l 8 -20 l 6 20 l 8 -16" fill="none" stroke="#6FB24A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
 
-  // 安安 stretching his long arm up: turn the whole arm around the shoulder (330, 196)
+  // {挖} stretching his long arm up: turn the whole arm around the shoulder (330, 196)
   const SHOULDER = [330, 196];
   const turn = ([x, y], deg) => {
     const t = -deg * Math.PI / 180, dx = x - SHOULDER[0], dy = y - SHOULDER[1];
     return [SHOULDER[0] + dx * Math.cos(t) - dy * Math.sin(t), SHOULDER[1] + dx * Math.sin(t) + dy * Math.cos(t)];
   };
   function ananUp(o, deg = 40) {
-    const svg = A('anan', o);
+    const svg = A('wajueji', o);
     const p = svg.indexOf('<line x1="350" y1="252"'), a = svg.indexOf('<path d="M 330 196 L 434 74'), b = svg.indexOf('<rect x="154" y="254"');
     if (p < 0 || a < p || b < a) return svg; // drawing changed: fall back to the normal arm
     // the arm turns up; the little piston is left out (it would stick out on its own)
     return svg.slice(0, p) + `<g transform="rotate(${-deg} ${SHOULDER[0]} ${SHOULDER[1]})">` + svg.slice(a, b) + '</g>' + svg.slice(b);
   }
   // the top of the raised bucket (where it pushes against something)
-  const bucketUp = (o, deg = 40) => S.at('anan', o, turn([520, 196], deg));
+  const bucketUp = (o, deg = 40) => S.at('wajueji', o, turn([520, 196], deg));
 
-  // 爷爷's ladder aimed at a point (tx, ty) in the scene
+  // {消}'s ladder aimed at a point (tx, ty) in the scene
   function ladderTo(o, tx, ty) {
     const k = o.w / 600;
     let X = (tx - (o.cx - o.w / 2)) / k; const Y = 330 - (o.base - ty) / k;
@@ -96,16 +97,16 @@
     const dx = X - 150, dy = 110 - Y;
     return Object.assign({}, o, { ladder: Math.atan2(dy, dx) * 180 / Math.PI, ladderLen: Math.hypot(dx, dy) });
   }
-  const tipOf = (o) => S.at('yeye', o, Cars.ladderTip(o.ladder, o.ladderLen));
+  const tipOf = (o) => S.at('xiaofangche', o, Cars.ladderTip(o.ladder, o.ladderLen));
   // bottom end of the raised ladder (just behind the turning point on the roof)
-  const ladderFoot = (o) => S.at('yeye', o, [140, 122]);
+  const ladderFoot = (o) => S.at('xiaofangche', o, [140, 122]);
 
-  // 玲玲's truck bed with the kitten in it (drawn in 玲玲's own 600 x 340 canvas, behind the yellow rim)
+  // {卡}'s truck bed with the kitten in it (drawn in {卡}'s own 600 x 340 canvas, behind the yellow rim)
   const bedKitten = (flip, pose = 'happy', s = 1.5) => kitten(flip ? 390 : 210, 186, s, { pose, flip });
 
-  // 爷爷 sticks out his tongue (his own 600 x 340 canvas, facing right, with expr: 'surprised')
+  // {消} sticks out his tongue (his own 600 x 340 canvas, facing right, with expr: 'surprised')
   const tongue = `<path d="M 444 224 Q 442 262 458 262 Q 474 262 472 224 Z M 458 232 V 250" fill="${PINK}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
-  // the gap between 安安's bucket and the branch: a dashed line with little ends
+  // the gap between {挖}'s bucket and the branch: a dashed line with little ends
   const gap = (x, y1, y2) =>
     `<path d="M ${x} ${y1} V ${y2}" stroke="${INK}" stroke-width="7" stroke-dasharray="6 16" stroke-linecap="round"/>` +
     `<path d="M ${x - 22} ${y1} H ${x + 22} M ${x - 22} ${y2} H ${x + 22}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`;
@@ -120,20 +121,20 @@
     day(tallTree(TX, BX, BY) + grass([[180], [520, G + 90], [1600, G + 70], [1820]]) +
       (withKitten ? kitten(KX, KY, 1.25, { pose, flip: true }) : '') + extra);
 
-  // 爷爷 under the tree, facing the tree
+  // {消} under the tree, facing the tree
   const YE = { cx: 840, base: G, w: 580 };
 
   const book = {
     id: 'xiaomao',
-    title: '小猫', word: '小猫', sub: '安安和爷爷的故事　新词：小猫',
+    title: '小猫', word: '小猫', cars: ['wajueji', 'kache', 'xiaofangche'], sub: '{挖}和{消}的故事　新词：小猫',
     cover: {
-      label: '一棵高高的大树，树枝上坐着一只橘色小猫。爷爷消防车升起长梯子，安安挖掘机在后面扶着梯子，玲玲小卡车在树的另一边看。',
+      label: '一棵高高的大树，树枝上坐着一只橘色小猫。{消:车}升起长梯子，{挖:车}在后面扶着梯子，{卡:车}在树的另一边看。',
       scene: (() => {
         const ye = ladderTo(YE, KX - 40, KY + 30), f = ladderFoot(ye);
         const an = { cx: 0, base: G, w: 500 }; const bu = bucketUp(Object.assign(an, { cx: 0 }));
         an.cx = f.x - bu.x;
-        return treeScene(A('yeye', ye) + ananUp(an) +
-          A('lingling', { cx: 1620, base: G, w: 440, flip: true }), 'happy');
+        return treeScene(A('xiaofangche', ye) + ananUp(an) +
+          A('kache', { cx: 1620, base: G, w: 440, flip: true }), 'happy');
       })(),
       note: '陪读提示：每次读到红色的“小猫”，指一指这两个字，再指一指树上的小猫。'
     },
@@ -153,110 +154,110 @@
         note: '小猫在上面还是下面？它为什么害怕？'
       },
       {
-        lines: ['玲玲着急：叮铃铃！', '小猫怎么办？'],
-        label: '玲玲小卡车停在树下，抬头看着小猫，很着急，摇着铃铛。',
+        lines: ['{卡}着急：叮铃铃！', '小猫怎么办？'],
+        label: '{卡:车}停在树下，抬头看着小猫，很着急，摇着铃铛。',
         scene: (() => {
-          const o = { cx: 600, base: G, w: 470, expr: 'worried' }, b = S.at('lingling', o, 'bell');
-          return treeScene(A('lingling', o) + S.sfx('叮铃铃！', b.x - 40, b.y - 50, 84, -6) + S.sweat(b.x + 110, b.y + 40, 1.2));
+          const o = { cx: 600, base: G, w: 470, expr: 'worried' }, b = S.at('kache', o, 'bell');
+          return treeScene(A('kache', o) + S.sfx('叮铃铃！', b.x - 40, b.y - 50, 84, -6) + S.sweat(b.x + 110, b.y + 40, 1.2));
         })(),
-        note: '学一学玲玲着急的铃声：叮铃铃！'
+        note: '学一学{卡}着急的铃声：叮铃铃！'
       },
       {
-        lines: ['安安伸长手臂，', '还是够不到小猫。'],
-        label: '安安挖掘机把长手臂伸得高高的，铲斗离小猫还差一大截，安安很着急。',
+        lines: ['{挖}伸长手臂，', '还是够不到小猫。'],
+        label: '{挖:车}把长手臂伸得高高的，铲斗离小猫还差一大截，{挖}很着急。',
         scene: (() => {
           const o = { cx: 0, base: G, w: 560, expr: 'worried' }, bu = bucketUp(Object.assign(o, { cx: 0 }), 42);
           o.cx = KX - 30 - bu.x; const b = bucketUp(o, 42), top = branchY(TX, BX, BY, b.x) + 34;
           return treeScene(ananUp(o, 42) + gap(b.x, b.y - 10, top) +
             S.sfx('?', b.x + 80, (b.y + top) / 2 + 30, 100) + S.sweat(o.cx - 150, 300, 1.2) +
-            A('lingling', { cx: 1650, base: G, w: 440, expr: 'worried', flip: true }));
+            A('kache', { cx: 1650, base: G, w: 440, expr: 'worried', flip: true }));
         })(),
         note: '比一比：铲斗和小猫，还差多远？'
       },
       {
-        lines: ['安安不放弃：', '“我去找爷爷！”'],
-        label: '安安转过身，开得飞快去找爷爷，后面有速度线和尘土。玲玲留在树下陪着小猫。',
-        scene: treeScene(A('anan', { cx: 420, base: G, w: 520, flip: true }) +
+        lines: ['{挖}不放弃：', '“我去找{消}！”'],
+        label: '{挖}转过身，开得飞快去找{消}，后面有速度线和尘土。{卡}留在树下陪着小猫。',
+        scene: treeScene(A('wajueji', { cx: 420, base: G, w: 520, flip: true }) +
           S.motion(800, 400, 180, 3, 110) + S.dust(720, G - 20, 1.1) + S.dust(640, G - 10, 0.8) +
-          A('lingling', { cx: 1620, base: G, w: 440, flip: true, expr: 'worried' })),
-        note: '安安要去找谁？'
+          A('kache', { cx: 1620, base: G, w: 440, flip: true, expr: 'worried' })),
+        note: '{挖}要去找谁？'
       },
       {
-        lines: ['呜哇呜哇！爷爷来了，', '车顶有一架长梯子。'],
-        label: '红色的爷爷消防车开过来，车顶上躺着一架长长的银色梯子，警灯在叫。安安跟在后面。',
+        lines: ['呜哇呜哇！{消}来了，', '车顶有一架长梯子。'],
+        label: '红色的{消:车}开过来，车顶上躺着一架长长的银色梯子，警灯在叫。{挖}跟在后面。',
         scene: (() => {
-          const o = { cx: 920, base: G, w: 600 }, si = S.at('yeye', o, 'siren');
+          const o = { cx: 920, base: G, w: 600 }, si = S.at('xiaofangche', o, 'siren');
           return day(tallTree(1640, 1360, BY) + kitten(1430, branchY(1640, 1360, BY, 1430), 1.1, { pose: 'scared', flip: true }) +
-            A('anan', { cx: 250, base: G, w: 460 }) + A('yeye', o) + S.motion(o.cx - 250, 400, 0, 3, 80) +
+            A('wajueji', { cx: 250, base: G, w: 460 }) + A('xiaofangche', o) + S.motion(o.cx - 250, 400, 0, 3, 80) +
             S.sfx('呜哇呜哇！', si.x - 10, si.y - 70, 92, -5) +
             S.arrow(o.cx - 330, 170, o.cx - 210, 280, o.cx - 320, 260));
         })(),
         note: '指一指：长梯子在哪里？学一学：呜哇呜哇！'
       },
       {
-        lines: ['爷爷笑着说：“小猫别怕，', '爷爷来啦！”'],
-        label: '爷爷开到树下，笑着抬头看小猫，小猫也低头看爷爷。安安在后面。',
-        scene: treeScene(A('anan', { cx: 330, base: G, w: 480 }) + A('yeye', { cx: 820, base: G, w: 600 }) +
+        lines: ['{消}笑着说：“小猫别怕，', '{消}来啦！”'],
+        label: '{消}开到树下，笑着抬头看小猫，小猫也低头看{消}。{挖}在后面。',
+        scene: treeScene(A('wajueji', { cx: 330, base: G, w: 480 }) + A('xiaofangche', { cx: 820, base: G, w: 600 }) +
           S.sfx('哈哈！', 1060, 330, 84, 6) +
-          A('lingling', { cx: 1650, base: G, w: 420, flip: true })),
-        note: '学一学爷爷说话：小猫别怕！'
+          A('kache', { cx: 1650, base: G, w: 420, flip: true })),
+        note: '学一学{消}说话：小猫别怕！'
       },
       {
-        lines: ['梯子升呀升，', '安安在下面扶稳。'],
-        label: '爷爷车顶的梯子慢慢升高，伸向小猫的树枝。安安在爷爷后面，用铲斗稳稳地扶住梯子下面。',
+        lines: ['梯子升呀升，', '{挖}在下面扶稳。'],
+        label: '{消}车顶的梯子慢慢升高，伸向小猫的树枝。{挖}在{消}后面，用铲斗稳稳地扶住梯子下面。',
         scene: (() => {
           const ye = ladderTo(YE, KX - 50, KY + 40), f = ladderFoot(ye), t = tipOf(ye);
           const an = { cx: 0, base: G, w: 520 }; an.cx = f.x - bucketUp(Object.assign(an, { cx: 0 })).x;
           const ux = (t.x - f.x) / Math.hypot(t.x - f.x, t.y - f.y), uy = (t.y - f.y) / Math.hypot(t.x - f.x, t.y - f.y);
           const ax = (k, off) => f.x + (t.x - f.x) * k + uy * off, ay = (k, off) => f.y + (t.y - f.y) * k - ux * off;
-          return treeScene(A('yeye', ye) + ananUp(an) +
+          return treeScene(A('xiaofangche', ye) + ananUp(an) +
             S.arrow(ax(0.45, 70), ay(0.45, 70), ax(0.85, 70), ay(0.85, 70)) +
             S.sfx('升呀升', ax(0.4, 150), ay(0.4, 150), 76, Math.atan2(uy, ux) * 180 / Math.PI) +
-            A('lingling', { cx: 1650, base: G, w: 420, flip: true }), 'scared');
+            A('kache', { cx: 1650, base: G, w: 420, flip: true }), 'scared');
         })(),
-        note: '梯子往上还是往下？安安在帮什么忙？'
+        note: '梯子往上还是往下？{挖}在帮什么忙？'
       },
       {
-        lines: ['爷爷轻轻抱住小猫，', '慢慢放下来。'],
-        label: '小猫坐在梯子顶上，梯子慢慢往下放，箭头朝下。安安还在扶着梯子。',
+        lines: ['{消}轻轻抱住小猫，', '慢慢放下来。'],
+        label: '小猫坐在梯子顶上，梯子慢慢往下放，箭头朝下。{挖}还在扶着梯子。',
         scene: (() => {
           const ye = ladderTo(YE, KX - 190, KY + 150), f = ladderFoot(ye), t = tipOf(ye);
           const an = { cx: 0, base: G, w: 520 }; an.cx = f.x - bucketUp(Object.assign(an, { cx: 0 })).x;
-          return treeScene(A('yeye', ye) + ananUp(an) + kitten(t.x - 10, t.y - 14, 1.15, { pose: 'happy', flip: true }) +
+          return treeScene(A('xiaofangche', ye) + ananUp(an) + kitten(t.x - 10, t.y - 14, 1.15, { pose: 'happy', flip: true }) +
             S.motion(t.x - 60, t.y - 160, 90, 3, 70) + S.heart(t.x - 120, t.y - 70, 0.9) +
-            A('lingling', { cx: 1650, base: G, w: 420, flip: true }), 'scared', false);
+            A('kache', { cx: 1650, base: G, w: 420, flip: true }), 'scared', false);
         })(),
         note: '轻轻地，慢慢地——用手指慢慢往下滑。'
       },
       {
-        lines: ['小猫跳到玲玲车上，', '玲玲笑了。'],
-        label: '梯子放低了，小猫从梯子上一跳，跳进玲玲的车斗里，玲玲开心地笑了。',
+        lines: ['小猫跳到{卡}车上，', '{卡}笑了。'],
+        label: '梯子放低了，小猫从梯子上一跳，跳进{卡}的车斗里，{卡}开心地笑了。',
         scene: (() => {
           const ye = { cx: 560, base: G, w: 560, ladder: 12, ladderLen: 330 }, t = tipOf(ye);
-          const lo = { cx: 1180, base: G, w: 470, flip: true, behind: bedKitten(true) }, bd = S.at('lingling', lo, 'bed');
-          return day(tallTree(1700, 1460, BY) + A('yeye', ye) + hop(t.x + 10, t.y - 20, bd.x - 20, bd.y - 120, 130) +
-            A('lingling', lo) + S.sfx('跳！', (t.x + bd.x) / 2, Math.min(t.y, bd.y) - 170, 90, -6) + S.heart(bd.x + 40, bd.y - 210, 1.1));
+          const lo = { cx: 1180, base: G, w: 470, flip: true, behind: bedKitten(true) }, bd = S.at('kache', lo, 'bed');
+          return day(tallTree(1700, 1460, BY) + A('xiaofangche', ye) + hop(t.x + 10, t.y - 20, bd.x - 20, bd.y - 120, 130) +
+            A('kache', lo) + S.sfx('跳！', (t.x + bd.x) / 2, Math.min(t.y, bd.y) - 170, 90, -6) + S.heart(bd.x + 40, bd.y - 210, 1.1));
         })(),
         note: '小猫跳到哪里去了？'
       },
       {
-        lines: ['爷爷做了个鬼脸，', '小猫也学他眨眼睛！'],
-        label: '爷爷瞪大眼睛、张大嘴，做了个好玩的鬼脸。玲玲车斗里的小猫也眨了眨一只眼睛。',
+        lines: ['{消}做了个鬼脸，', '小猫也学他眨眼睛！'],
+        label: '{消}瞪大眼睛、张大嘴，做了个好玩的鬼脸。{卡}车斗里的小猫也眨了眨一只眼睛。',
         scene: (() => {
-          const ye = { cx: 620, base: G, w: 640, expr: 'surprised' }, fr = S.at('yeye', ye, 'front');
-          return day(A('yeye', Object.assign({ front: tongue }, ye)) + S.sfx('略略略～', fr.x - 10, 230, 76, -6) +
-            A('lingling', { cx: 1360, base: G, w: 520, flip: true, behind: bedKitten(true, 'wink', 1.7) }) +
+          const ye = { cx: 620, base: G, w: 640, expr: 'surprised' }, fr = S.at('xiaofangche', ye, 'front');
+          return day(A('xiaofangche', Object.assign({ front: tongue }, ye)) + S.sfx('略略略～', fr.x - 10, 230, 76, -6) +
+            A('kache', { cx: 1360, base: G, w: 520, flip: true, behind: bedKitten(true, 'wink', 1.7) }) +
             S.sfx('眨！', 1420, 200, 76, 8));
         })(),
         note: '你也来做个鬼脸，眨一眨眼睛！'
       },
       {
-        lines: ['喵！小猫说谢谢，', '谢谢爷爷，谢谢安安！'],
-        label: '小猫坐在玲玲的车斗里开心地笑，爷爷、安安和玲玲都很开心，天上有小红心。',
+        lines: ['喵！小猫说谢谢，', '谢谢{消}，谢谢{挖}！'],
+        label: '小猫坐在{卡}的车斗里开心地笑，{消}、{挖}和{卡}都很开心，天上有小红心。',
         scene: (() => {
-          const lo = { cx: 1000, base: G, w: 470, behind: bedKitten(false, 'happy', 1.7) }, bd = S.at('lingling', lo, 'bed');
-          return day(A('yeye', { cx: 380, base: G, w: 560 }) + A('lingling', lo) +
-            A('anan', { cx: 1550, base: G, w: 520, flip: true }) +
+          const lo = { cx: 1000, base: G, w: 470, behind: bedKitten(false, 'happy', 1.7) }, bd = S.at('kache', lo, 'bed');
+          return day(A('xiaofangche', { cx: 380, base: G, w: 560 }) + A('kache', lo) +
+            A('wajueji', { cx: 1550, base: G, w: 520, flip: true }) +
             S.sfx('喵！', bd.x - 130, bd.y - 150, 96, -8) + S.heart(bd.x + 110, bd.y - 190, 1.2) + S.heart(bd.x + 190, bd.y - 120, 0.8));
         })(),
         note: '小猫谢谢谁？你会怎么说谢谢？'

@@ -1,10 +1,11 @@
-/* 《火车》 安安认字绘本 6 · 新词：火车  (故事: docs/十个新故事.md 第 1 个) */
+/* 《火车》 可定制书架 6 · 新词：火车  (故事: docs/十个新故事.md 第 1 个)
+   用到的车：挖掘机、小卡车、火车 */
 (function () {
   const S = Scenes;
   const A = (key, o) => S.actor(key, o);
   const INK = '#262320';
   const G = 560;   // ground line: the railway track
-  const FG = 645;  // a lane nearer to us, in front of the track (安安 and 玲玲 stand here)
+  const FG = 645;  // a lane nearer to us, in front of the track ({挖} and {卡} stand here)
   const day = (extra = '') => S.sky() + S.sun(1780, 100, 56) + S.cloud(380, 110, 1) + S.cloud(1050, 80, 0.8) + S.flat(G) + extra;
 
   // ---------- local props ----------
@@ -62,7 +63,7 @@
     `<ellipse cx="${x}" cy="${base - r * 0.55}" rx="${r}" ry="${r * 0.28}" fill="#F0525A" stroke="${INK}" stroke-width="7"/>` +
     [[-0.5, 0], [-0.1, -0.08], [0.3, 0.04], [0.6, -0.04], [0.1, 0.1]].map(([dx, dy]) =>
       `<ellipse cx="${x + dx * r}" cy="${base - r * 0.55 + dy * r}" rx="${r * 0.04}" ry="${r * 0.06}" fill="${INK}"/>`).join('');
-  // a flat wagon from x0 to x1 running on the track; coupler at the right end to 桂桂's back; load = what lies on it
+  // a flat wagon from x0 to x1 running on the track; coupler at the right end to {火}'s back; load = what lies on it
   const DECK = G - 96;
   const wagon = (x0, x1, load = '') =>
     load +
@@ -78,7 +79,7 @@
     for (let i = 0; i < n - 1; i++) top.push(melon(x0 + step * (i + 1), DECK - r * 0.8 * 2.4, r));
     return Array.from({ length: n }, (_, i) => melon(x0 + step * (i + 0.5), DECK - r * 0.78, r)).join('') + top.join('');
   };
-  // 桂桂's red toolbox with a spanner and a hammer
+  // {火}'s red toolbox with a spanner and a hammer
   const toolbox = (x, base, s = 1) =>
     `<g transform="rotate(-20 ${x - 30 * s} ${base - 80 * s})"><rect x="${x - 40 * s}" y="${base - 130 * s}" width="${18 * s}" height="${80 * s}" rx="${6 * s}" fill="#B7793F" stroke="${INK}" stroke-width="6"/>` +
     `<rect x="${x - 62 * s}" y="${base - 150 * s}" width="${62 * s}" height="${30 * s}" rx="${6 * s}" fill="#9A958E" stroke="${INK}" stroke-width="6"/></g>` +
@@ -100,139 +101,139 @@
   const sparkle = (x, y, s = 1) =>
     `<path d="M ${x} ${y - 24 * s} Q ${x + 4 * s} ${y - 4 * s} ${x + 24 * s} ${y} Q ${x + 4 * s} ${y + 4 * s} ${x} ${y + 24 * s} Q ${x - 4 * s} ${y + 4 * s} ${x - 24 * s} ${y} Q ${x - 4 * s} ${y - 4 * s} ${x} ${y - 24 * s} Z" fill="#FFE27A" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
 
-  // 桂桂 (facing right) on the track: cx, w. Returns where his back coupler is, so a wagon can join on.
+  // {火} (facing right) on the track: cx, w. Returns where his back coupler is, so a wagon can join on.
   const guiBack = (cx, w) => cx - w / 2 + 82 * w / 600;
-  // the broken-track scene: 桂桂 at the left with one melon wagon behind him
+  // the broken-track scene: {火} at the left with one melon wagon behind him
   const GO = { cx: 620, base: G, w: 640 };
   const stopped = (o = {}, extra = '', trackOpts = { broken: true }) =>
     day(track(-20, 1940, trackOpts) + wagon(-80, guiBack(GO.cx, GO.w) - 36, melonLoad(-60, guiBack(GO.cx, GO.w) - 56)) +
-      A('guigui', Object.assign({}, GO, o)) + extra);
+      A('huoche', Object.assign({}, GO, o)) + extra);
 
   const book = {
     id: 'huoche',
-    title: '火车', word: '火车', sub: '安安和桂桂爸爸的故事　新词：火车',
+    title: '火车', word: '火车', cars: ['wajueji', 'kache', 'huoche'], sub: '{挖}和{火:全}的故事　新词：火车',
     cover: {
-      label: '绿色的桂桂火车在铁轨上，拉着一车大西瓜，烟囱冒着白烟。安安挖掘机和玲玲小卡车在前面看着火车。',
+      label: '绿色的{火:车}在铁轨上，拉着一车大西瓜，烟囱冒着白烟。{挖:车}和{卡:车}在前面看着火车。',
       scene: (() => {
         const o = { cx: 980, base: G, w: 600 }, bx = guiBack(o.cx, o.w);
-        return day(track() + wagon(bx - 440, bx - 36, melonLoad(bx - 420, bx - 56)) + A('guigui', o) +
-          A('anan', { cx: 1440, base: FG, w: 460, flip: true }) +
-          A('lingling', { cx: 1740, base: FG, w: 380, flip: true }) +
+        return day(track() + wagon(bx - 440, bx - 36, melonLoad(bx - 420, bx - 56)) + A('huoche', o) +
+          A('wajueji', { cx: 1440, base: FG, w: 460, flip: true }) +
+          A('kache', { cx: 1740, base: FG, w: 380, flip: true }) +
           S.sfx('呜呜！', 1160, 150, 96, -6));
       })(),
-      note: '陪读提示：每次读到红色的“火车”，指一指这两个字，再指一指画面里的桂桂火车。'
+      note: '陪读提示：每次读到红色的“火车”，指一指这两个字，再指一指画面里的{火:车}。'
     },
     pages: [
       {
-        lines: ['这是桂桂火车，', '桂桂是安安的爸爸。'],
-        label: '大大的绿色桂桂火车停在铁轨上，安安挖掘机在旁边看着爸爸，中间有一颗爱心。',
-        scene: day(track() + A('guigui', { cx: 720, base: G, w: 720 }) +
-          A('anan', { cx: 1440, base: FG, w: 520, flip: true }) + S.heart(1130, 230, 1.3)),
-        note: '指一指：哪个是爸爸？哪个是安安？'
+        lines: ['这是爸爸，', '爸爸是一辆大火车。'],
+        label: '大大的绿色{火:车}停在铁轨上，{挖:车}在旁边看着{火:称}，中间有一颗爱心。',
+        scene: day(track() + A('huoche', { cx: 720, base: G, w: 720 }) +
+          A('wajueji', { cx: 1440, base: FG, w: 520, flip: true }) + S.heart(1130, 230, 1.3)),
+        note: '指一指：哪个是{火:称}？哪个是{挖}？'
       },
       {
         lines: ['火车呜呜叫，', '火车拉着大西瓜。'],
-        label: '桂桂火车冒着白烟往右开，“呜呜”地叫，后面两节车厢上装满了大西瓜。',
+        label: '{火:车}冒着白烟往右开，“呜呜”地叫，后面两节车厢上装满了大西瓜。',
         scene: (() => {
           const o = { cx: 1420, base: G, w: 600 }, bx = guiBack(o.cx, o.w);
           return day(track() + wagon(bx - 440, bx - 36, melonLoad(bx - 420, bx - 56)) +
-            wagon(bx - 920, bx - 516, melonLoad(bx - 900, bx - 536)) + A('guigui', o) +
+            wagon(bx - 920, bx - 516, melonLoad(bx - 900, bx - 536)) + A('huoche', o) +
             S.motion(bx - 950, 400, 0, 3, 100) + S.sfx('呜呜！', 1340, 150, 110, -6));
         })(),
         note: '学火车叫：呜——呜——！再数一数有几个西瓜。'
       },
       {
-        lines: ['安安和玲玲', '跑来看火车。'],
-        label: '桂桂火车拉着西瓜停在左边，安安和玲玲从右边开过来看火车。',
+        lines: ['{挖}和{卡}', '跑来看火车。'],
+        label: '{火:车}拉着西瓜停在左边，{挖}和{卡}从右边开过来看火车。',
         scene: (() => {
           const o = { cx: 700, base: G, w: 560 }, bx = guiBack(o.cx, o.w);
-          return day(track() + wagon(bx - 440, bx - 36, melonLoad(bx - 420, bx - 56)) + A('guigui', o) +
-            A('anan', { cx: 1220, base: FG, w: 480, flip: true }) +
-            A('lingling', { cx: 1630, base: FG, w: 410, flip: true }) +
+          return day(track() + wagon(bx - 440, bx - 36, melonLoad(bx - 420, bx - 56)) + A('huoche', o) +
+            A('wajueji', { cx: 1220, base: FG, w: 480, flip: true }) +
+            A('kache', { cx: 1630, base: FG, w: 410, flip: true }) +
             S.motion(1800, 540, 180, 3, 80));
         })(),
         note: '谁跑在前面？谁跟在后面？'
       },
       {
         lines: ['咔！火车停下来了，', '前面的铁轨坏了。'],
-        label: '桂桂火车很吃惊，急忙停下来。前面的铁轨断了，地上有一个大坑，断掉的铁轨掉在坑里。',
+        label: '{火:车}很吃惊，急忙停下来。前面的铁轨断了，地上有一个大坑，断掉的铁轨掉在坑里。',
         scene: stopped({ expr: 'surprised' }, S.sfx('咔！', 1000, 330, 130, -6) + S.dust(850, G - 20, 1)),
         note: '指一指：铁轨哪里坏了？'
       },
       {
         lines: ['叮铃铃！叮铃铃！', '火车过不去了！'],
-        label: '玲玲在坏掉的铁轨另一边，着急地摇铃铛。安安也很着急，桂桂火车停在坑前面过不去。',
+        label: '{卡}在坏掉的铁轨另一边，着急地摇铃铛。{挖}也很着急，{火:车}停在坑前面过不去。',
         scene: stopped({ expr: 'worried' },
-          A('anan', { cx: 1690, base: FG, w: 500, flip: true, expr: 'worried' }) +
-          A('lingling', { cx: 1290, base: FG, w: 420, flip: true, expr: 'worried' }) +
+          A('wajueji', { cx: 1690, base: FG, w: 500, flip: true, expr: 'worried' }) +
+          A('kache', { cx: 1290, base: FG, w: 420, flip: true, expr: 'worried' }) +
           S.sfx('叮铃铃！', 1250, 290, 84, -6)),
         note: '一起摇铃铛：叮铃铃！叮铃铃！'
       },
       {
-        lines: ['桂桂爸爸不着急，', '他最喜欢修东西。'],
-        label: '桂桂爸爸笑眯眯的，一点也不着急，旁边放着他的红色工具箱，里面有扳手和锤子。',
+        lines: ['{火:全}不着急，', '他最喜欢修东西。'],
+        label: '{火:全}笑眯眯的，一点也不着急，旁边放着红色的工具箱，里面有扳手和锤子。',
         scene: stopped({ expr: 'happy' }, toolbox(1000, FG + 10, 1.25) + S.heart(940, 250, 1.2)),
         note: '工具箱里有什么？你会修东西吗？'
       },
       {
-        lines: ['爸爸看一看，量一量，', '一点也不马虎。'],
-        label: '桂桂爸爸认真地看着坑，用黄色的卷尺从车头一直量到坑的另一边。',
+        lines: ['{火:称}看一看，量一量，', '一点也不马虎。'],
+        label: '{火:全}认真地看着坑，用黄色的卷尺从车头一直量到坑的另一边。',
         scene: stopped({ expr: 'happy' }, tape(810, 1110, G - 40) + toolbox(1500, FG + 10, 1) +
           S.sfx('?', 1000, 330, 100, 0)),
         note: '用手指跟着卷尺，从车头量到坑的那一边。'
       },
       {
-        lines: ['安安说：“我帮火车！”', '他搬来一块大石头。'],
-        label: '安安挖掘机从右边开过来，铲斗里举着一块大石头，对着桂桂爸爸说话。',
+        lines: ['{挖}说：“我帮火车！”', '他搬来一块大石头。'],
+        label: '{挖:车}从右边开过来，铲斗里举着一块大石头，对着{火:全}说话。',
         scene: (() => {
-          const o = { cx: 1500, base: G, w: 600, flip: true }, b = S.at('anan', o, 'bucket');
-          return stopped({ expr: 'happy' }, rock(b.x + 6, b.y + 4, 1.35) + A('anan', o) +
+          const o = { cx: 1500, base: G, w: 600, flip: true }, b = S.at('wajueji', o, 'bucket');
+          return stopped({ expr: 'happy' }, rock(b.x + 6, b.y + 4, 1.35) + A('wajueji', o) +
             S.motion(1780, 500, 180, 3, 90));
         })(),
-        note: '安安搬来了什么？它是什么颜色的？'
+        note: '{挖}搬来了什么？它是什么颜色的？'
       },
       {
-        lines: ['石头很重，安安不怕，', '一下，两下，搬好了！'],
-        label: '安安用铲斗把大石头推进坑里，累得冒汗，但是很开心。',
+        lines: ['石头很重，{挖}不怕，', '一下，两下，搬好了！'],
+        label: '{挖}用铲斗把大石头推进坑里，累得冒汗，但是很开心。',
         scene: (() => {
           const o = { cx: 1210, base: G, w: 560, flip: true };
-          return stopped({ expr: 'happy' }, A('anan', o) + S.sweat(1345, 290, 1.4) + S.sweat(1380, 345, 1) +
+          return stopped({ expr: 'happy' }, A('wajueji', o) + S.sweat(1345, 290, 1.4) + S.sweat(1380, 345, 1) +
             S.numberTag(1, 1480, 200) + S.numberTag(2, 1600, 200) + S.sfx('嘿哟！', 1000, 260, 90, -6),
           { broken: true, rockIn: true });
         })(),
         note: '一起数：一下，两下！'
       },
       {
-        lines: ['爸爸修好了铁轨，', '火车可以走了。'],
-        label: '坑里垫好了大石头，上面换上了一段新的亮亮的铁轨。桂桂、安安和玲玲都很开心。',
+        lines: ['{火:称}修好了铁轨，', '火车可以走了。'],
+        label: '坑里垫好了大石头，上面换上了一段新的亮亮的铁轨。{火}、{挖}和{卡}都很开心。',
         scene: stopped({ expr: 'happy' },
           sparkle(1000, 470, 1.2) + sparkle(1130, 500, 0.8) + sparkle(890, 500, 0.8) +
-          A('anan', { cx: 1690, base: FG, w: 500, flip: true }) +
-          A('lingling', { cx: 1290, base: FG, w: 420, flip: true }) + S.heart(1150, 250, 1.2),
+          A('wajueji', { cx: 1690, base: FG, w: 500, flip: true }) +
+          A('kache', { cx: 1290, base: FG, w: 420, flip: true }) + S.heart(1150, 250, 1.2),
           { fixed: true }),
         note: '翻回第 4 页比一比：铁轨哪里不一样了？'
       },
       {
-        lines: ['呜呜！火车开过去，', '安安和玲玲坐火车！'],
-        label: '桂桂火车拉着两节车厢往右开，安安坐在前面的车厢上，玲玲坐在后面的车厢上，都很开心。',
+        lines: ['呜呜！火车开过去，', '{挖}和{卡}坐火车！'],
+        label: '{火:车}拉着两节车厢往右开，{挖}坐在前面的车厢上，{卡}坐在后面的车厢上，都很开心。',
         scene: (() => {
           const o = { cx: 1560, base: G, w: 560 }, bx = guiBack(o.cx, o.w);
           const w1 = [bx - 440, bx - 36], w2 = [bx - 900, bx - 496];
           return day(track() + wagon(w1[0], w1[1]) + wagon(w2[0], w2[1]) +
-            A('anan', { cx: (w1[0] + w1[1]) / 2 + 10, base: DECK + 4, w: 390 }) +
-            A('lingling', { cx: (w2[0] + w2[1]) / 2, base: DECK + 4, w: 340 }) + A('guigui', o) +
+            A('wajueji', { cx: (w1[0] + w1[1]) / 2 + 10, base: DECK + 4, w: 390 }) +
+            A('kache', { cx: (w2[0] + w2[1]) / 2, base: DECK + 4, w: 340 }) + A('huoche', o) +
             S.motion(w2[0] - 20, 400, 0, 3, 110) + S.sfx('呜呜！', 1420, 150, 110, -6));
         })(),
         note: '你坐过火车吗？火车上能看见什么？'
       },
       {
-        lines: ['大家一起吃西瓜，', '谢谢火车，谢谢安安！'],
-        label: '大家在铁轨旁边吃西瓜：地上有半个大西瓜，安安的铲斗里有一块西瓜，玲玲车斗里也有西瓜。',
+        lines: ['大家一起吃西瓜，', '谢谢火车，谢谢{挖}！'],
+        label: '大家在铁轨旁边吃西瓜：地上有半个大西瓜，{挖}的铲斗里有一块西瓜，{卡}车斗里也有西瓜。',
         scene: (() => {
-          const ao = { cx: 1280, base: FG, w: 500, flip: true }, b = S.at('anan', ao, 'bucket');
-          return day(track() + A('guigui', { cx: 560, base: G, w: 620 }) + halfMelon(930, FG + 10, 100) +
-            A('anan', ao) + slice(b.x - 4, b.y - 30, 52, 10) +
-            A('lingling', { cx: 1690, base: FG, w: 420, flip: true, behind: melon(350, 172, 40) + melon(450, 168, 40) }) +
+          const ao = { cx: 1280, base: FG, w: 500, flip: true }, b = S.at('wajueji', ao, 'bucket');
+          return day(track() + A('huoche', { cx: 560, base: G, w: 620 }) + halfMelon(930, FG + 10, 100) +
+            A('wajueji', ao) + slice(b.x - 4, b.y - 30, 52, 10) +
+            A('kache', { cx: 1690, base: FG, w: 420, flip: true, behind: melon(350, 172, 40) + melon(450, 168, 40) }) +
             S.heart(780, 200, 1.1) + S.heart(1500, 180, 1) + S.sfx('谢谢！', 980, 290, 96, -6));
         })(),
         note: '你喜欢吃西瓜吗？我们也说一声“谢谢”。'
@@ -244,7 +245,7 @@
       pic: `<svg viewBox="0 0 620 620" xmlns="http://www.w3.org/2000/svg">
         <rect x="20" y="440" width="580" height="16" rx="3" fill="${RAIL}" stroke="${INK}" stroke-width="7"/>
         ${[70, 190, 310, 430, 550].map(x => `<rect x="${x - 26}" y="458" width="52" height="24" rx="3" fill="${SLEEPER}" stroke="${INK}" stroke-width="6"/>`).join('')}
-        ${A('guigui', { cx: 310, base: 448, w: 600 })}
+        ${A('huoche', { cx: 310, base: 448, w: 600 })}
       </svg>`
     }
   };

@@ -1,4 +1,5 @@
-/* 《大树》 安安认字绘本 10 · 新词：大树  (docs/十个新故事.md) */
+/* 《大树》 可定制书架 10 · 新词：大树  (docs/十个新故事.md)
+   用到的车：挖掘机、小卡车、火车、警车、校车、消防车 */
 (function () {
   const S = Scenes;
   const A = (key, o) => S.actor(key, o);
@@ -71,7 +72,7 @@
     `<path d="M ${x} ${y} q ${len * 0.25} ${-22} ${len * 0.5} 0 t ${len * 0.5} 0 q ${30} ${-6} ${22} ${-30} q ${-10} ${-16} ${-26} ${-2}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
   const leafBit = (x, y, rot = 0, color = '#3F8F4A') =>
     `<ellipse cx="${x}" cy="${y}" rx="22" ry="11" fill="${color}" stroke="${INK}" stroke-width="5" transform="rotate(${rot} ${x} ${y})"/>`;
-  // 婆婆家 with a lit window at night
+  // {校}家 with a lit window at night
   const houseAt = (x, s, lit = false) => S.house(x, G, s) +
     (lit ? `<rect x="${x - 110 * s}" y="${G - 150 * s}" width="${70 * s}" height="${60 * s}" rx="${6 * s}" fill="#FFE27A" stroke="${INK}" stroke-width="7"/>` : '');
   // the hose water arc from p to q
@@ -103,38 +104,38 @@
 
   const book = {
     id: 'dashu',
-    title: '大树', word: '大树', sub: '安安一家的故事　新词：大树',
+    title: '大树', word: '大树', cars: ['wajueji', 'kache', 'huoche', 'jingche', 'xiaoche', 'xiaofangche'], sub: '{挖}一家的故事　新词：大树',
     cover: {
-      label: '婆婆家门口有一棵大大的绿树，树干上绑着白色绷带，树上开着小花。安安挖掘机和玲玲小卡车在树下开心地玩。',
+      label: '{校}家门口有一棵大大的绿树，树干上绑着白色绷带，树上开着小花。{挖:车}和{卡:车}在树下开心地玩。',
       scene: day(houseAt(230, 0.85) + shade(980) + bigTree(980, G, 0.85, { broken: true, bandage: true, spring: true }) +
-        A('anan', { cx: 690, base: G, w: 440 }) + A('lingling', { cx: 1330, base: G, w: 370, flip: true }) +
+        A('wajueji', { cx: 690, base: G, w: 440 }) + A('kache', { cx: 1330, base: G, w: 370, flip: true }) +
         S.flowers(1600, 1860, G, 3, 0.8) + S.heart(1000, 140, 1)),
       note: '陪读提示：每次读到红色的“大树”，张开手臂做一棵大大的树。'
     },
     pages: [
       {
-        lines: ['婆婆家门口有一棵大树，', '大树下面凉凉的。'],
-        label: '红屋顶的婆婆家旁边有一棵很大的绿树，树下有一大片树荫，婆婆校车停在树荫里，笑眯眯的。',
+        lines: ['{校}家门口有一棵大树，', '大树下面凉凉的。'],
+        label: '红屋顶的{校}家旁边有一棵很大的绿树，树下有一大片树荫，{校:车}停在树荫里，笑眯眯的。',
         scene: day(houseAt(260, 0.9) + shade(900, 380) + bigTree(840, G, 0.85) +
-          A('popo', { cx: 1060, base: G, w: 420 }) +
+          A('xiaoche', { cx: 1060, base: G, w: 420 }) +
           S.flowers(1500, 1800, G, 3, 0.8)),
-        note: '指一指：大树在哪里？婆婆家在哪里？'
+        note: '指一指：大树在哪里？{校}家在哪里？'
       },
       {
-        lines: ['安安和玲玲最喜欢', '在大树下面玩。'],
-        label: '大树下面，安安用铲斗推皮球，玲玲在对面开心地摇铃铛。',
+        lines: ['{挖}和{卡}最喜欢', '在大树下面玩。'],
+        label: '大树下面，{挖}用铲斗推皮球，{卡}在对面开心地摇铃铛。',
         scene: (() => {
-          const ll = put('lingling', { cx: 1330, w: 400, flip: true });
+          const ll = put('kache', { cx: 1330, w: 400, flip: true });
           const b = ll.at('bell');
           return day(shade(960, 380) + bigTree(960, G, 0.85) + S.ball(1000, G - 46, 46) +
-            A('anan', { cx: 600, base: G, w: 480 }) + ll.svg +
+            A('wajueji', { cx: 600, base: G, w: 480 }) + ll.svg +
             S.sfx('叮铃铃！', b.x + 160, b.y - 40, 64, 8) + S.heart(1720, 230, 1));
         })(),
         note: '你喜欢在哪里玩？'
       },
       {
         lines: ['一天晚上，风很大，', '大树摇呀摇。'],
-        label: '晚上，天黑黑的，大风呼呼地吹，大树被吹得歪向一边，树叶飞起来。婆婆家的窗户亮着灯。',
+        label: '晚上，天黑黑的，大风呼呼地吹，大树被吹得歪向一边，树叶飞起来。{校}家的窗户亮着灯。',
         scene: night(houseAt(300, 0.9, true) + bigTree(1000, G, 0.85, { night: true, sway: 8 }) +
           S.shake(1040, 170, 300) +
           wind(560, 130, 260) + wind(1340, 330, 240) + wind(620, 330, 200) + wind(1500, 470, 200) +
@@ -152,33 +153,33 @@
         note: '找一找：树枝是从哪里断的？'
       },
       {
-        lines: ['树枝挡住了路，', '婆婆出不去了。'],
-        label: '第二天早上，大树枝横躺在婆婆家门口的路上。婆婆校车停在树枝前面，很着急。',
+        lines: ['树枝挡住了路，', '{校}出不去了。'],
+        label: '第二天早上，大树枝横躺在{校}家门口的路上。{校:车}停在树枝前面，很着急。',
         scene: day(S.road(-20, 1940, G) + houseAt(200, 0.8) + bigTree(720, G, 0.85, { broken: true }) +
-          A('popo', { cx: 640, base: G, w: 440, expr: 'worried' }) +
+          A('xiaoche', { cx: 640, base: G, w: 440, expr: 'worried' }) +
           branch({ x: 1060, y: G - 20 }, { x: 1560, y: G - 64 }) +
           S.sweat(840, 400, 1.4)),
-        note: '婆婆为什么出不去？'
+        note: '{校}为什么出不去？'
       },
       {
-        lines: ['安安说：“我来！”', '他用长手臂抬树枝。'],
-        label: '安安挖掘机开到树枝旁边，用铲斗把树枝的一头抬起来。婆婆在后面看着。',
+        lines: ['{挖}说：“我来！”', '他用长手臂抬树枝。'],
+        label: '{挖:车}开到树枝旁边，用铲斗把树枝的一头抬起来。{校}在后面看着。',
         scene: (() => {
-          const an = put('anan', { cx: 1480, w: 540, flip: true });
+          const an = put('wajueji', { cx: 1480, w: 540, flip: true });
           const b = an.at('bucket');
           return day(S.road(-20, 1940, G) + bigTree(400, G, 0.75, { broken: true }) +
-            A('popo', { cx: 300, base: G, w: 400, expr: 'worried' }) +
+            A('xiaoche', { cx: 300, base: G, w: 400, expr: 'worried' }) +
             branch({ x: b.x + 10, y: b.y - 34 }, { x: 760, y: G - 64 }) + an.svg +
             S.sfx('我来！', 1640, 220, 96, 6));
         })(),
-        note: '安安用什么抬树枝？（长手臂和铲斗）'
+        note: '{挖}用什么抬树枝？（长手臂和铲斗）'
       },
       {
-        lines: ['树枝太重了，', '桂桂爸爸来一起拉。'],
-        label: '安安抬着树枝很吃力，流着汗。绿色的桂桂火车爸爸用绳子拴住树枝，往左边拉。',
+        lines: ['树枝太重了，', '{火:全}来一起拉。'],
+        label: '{挖}抬着树枝很吃力，流着汗。绿色的{火:车称}用绳子拴住树枝，往左边拉。',
         scene: (() => {
-          const an = put('anan', { cx: 1400, w: 520, flip: true, expr: 'worried' });
-          const gg = put('guigui', { cx: 330, w: 480, flip: true });
+          const an = put('wajueji', { cx: 1400, w: 520, flip: true, expr: 'worried' });
+          const gg = put('huoche', { cx: 330, w: 480, flip: true });
           const b = an.at('bucket'), p1 = { x: 820, y: G - 64 };
           return day(S.road(-20, 1940, G) + branch({ x: b.x + 10, y: b.y - 34 }, p1) + an.svg + gg.svg +
             rope(gg.at('back'), { x: p1.x + 60, y: p1.y - 6 }) +
@@ -188,10 +189,10 @@
         note: '一起喊：嘿哟！嘿哟！'
       },
       {
-        lines: ['爷爷用水管冲干净路，', '还给大树喝水。'],
-        label: '路上的树枝搬走了。红色的爷爷消防车用水管把路冲干净，又把水喷到大树的树根上。',
+        lines: ['{消}用水管冲干净路，', '还给大树喝水。'],
+        label: '路上的树枝搬走了。红色的{消:车}用水管把路冲干净，又把水喷到大树的树根上。',
         scene: (() => {
-          const yy = put('yeye', { cx: 1400, w: 520, flip: true });
+          const yy = put('xiaofangche', { cx: 1400, w: 520, flip: true });
           const p = yy.at('hoseOut');
           return day(S.road(-20, 1940, G) + bigTree(560, G, 0.85, { broken: true }) +
             S.puddle(380, 1120, G, 18) + yy.svg + spray(p, { x: 640, y: G - 20 }, 160) +
@@ -202,10 +203,10 @@
         note: '大树也要喝水吗？'
       },
       {
-        lines: ['桂桂爸爸认真地', '给大树绑好绷带。'],
-        label: '桂桂火车爸爸把白色的绷带一圈一圈绑在大树断掉的地方，绷带的另一头还连着他。',
+        lines: ['{火:全}认真地', '给大树绑好绷带。'],
+        label: '{火:车称}把白色的绷带一圈一圈绑在大树断掉的地方，绷带的另一头还连着{火}。',
         scene: (() => {
-          const gg = put('guigui', { cx: 1330, w: 540, flip: true });
+          const gg = put('huoche', { cx: 1330, w: 540, flip: true });
           const f = gg.at('front');
           const tail = `M ${720 + 96 * 0.85} ${G - 216 * 0.85} Q 1000 ${G - 20} ${f.x} ${f.y - 20}`;
           return day(bigTree(720, G, 0.85, { broken: true, bandage: true }) +
@@ -215,31 +216,31 @@
         note: '绷带绑在大树的哪里？'
       },
       {
-        lines: ['韵韵妈妈说：“大树受伤了，', '我们要照顾它。”'],
-        label: '白色的韵韵警车妈妈在大树左边，对安安和玲玲说话。大树绑着绷带，安安和玲玲有点担心。',
+        lines: ['{警:全}说：“大树受伤了，', '我们要照顾它。”'],
+        label: '白色的{警:车称}在大树左边，对{挖}和{卡}说话。大树绑着绷带，{挖}和{卡}有点担心。',
         scene: day(bigTree(960, G, 0.85, { broken: true, bandage: true }) +
-          A('yunyun', { cx: 440, base: G, w: 460 }) +
-          A('anan', { cx: 1420, base: G, w: 440, flip: true, expr: 'worried' }) +
-          A('lingling', { cx: 1760, base: G, w: 340, flip: true, expr: 'worried' }) +
+          A('jingche', { cx: 440, base: G, w: 460 }) +
+          A('wajueji', { cx: 1420, base: G, w: 440, flip: true, expr: 'worried' }) +
+          A('kache', { cx: 1760, base: G, w: 340, flip: true, expr: 'worried' }) +
           S.heart(1150, 300, 1)),
         note: '大树受伤了，我们可以怎么照顾它？'
       },
       {
         lines: ['春天到了，大树长出新叶子，', '又绿又密。'],
-        label: '春天，大树长满了嫩绿的新叶子和粉色的小花，断口上冒出一根小新芽，地上开满了花。安安和玲玲抬头看。',
+        label: '春天，大树长满了嫩绿的新叶子和粉色的小花，断口上冒出一根小新芽，地上开满了花。{挖}和{卡}抬头看。',
         scene: day(shade(960, 360) + bigTree(960, G, 0.88, { broken: true, bandage: true, spring: true }) +
           S.flowers(180, 420, G, 3, 0.8) + S.flowers(1500, 1880, G, 4, 0.8) +
-          A('anan', { cx: 560, base: G, w: 420, expr: 'surprised' }) +
-          A('lingling', { cx: 1360, base: G, w: 350, flip: true, expr: 'surprised' })),
+          A('wajueji', { cx: 560, base: G, w: 420, expr: 'surprised' }) +
+          A('kache', { cx: 1360, base: G, w: 350, flip: true, expr: 'surprised' })),
         note: '春天的大树是什么样子的？'
       },
       {
         lines: ['全家在大树下面，', '一起野餐。'],
-        label: '春天的大树下面铺着红白格子的野餐布，上面有苹果、西瓜和杯子。婆婆、爷爷、安安、玲玲、韵韵妈妈、桂桂爸爸围在一起，都很开心。',
+        label: '春天的大树下面铺着红白格子的野餐布，上面有苹果、西瓜和杯子。{校}、{消}、{挖}、{卡}、{警:全}、{火:全}围在一起，都很开心。',
         scene: day(shade(960, 520) + bigTree(960, G, 0.82, { broken: true, bandage: true, spring: true }) +
-          A('popo', { cx: 200, base: G, w: 340 }) + A('yeye', { cx: 510, base: G, w: 340 }) + A('anan', { cx: 810, base: G, w: 320 }) +
-          A('lingling', { cx: 1100, base: G, w: 270, flip: true }) + A('yunyun', { cx: 1400, base: G, w: 300, flip: true }) +
-          A('guigui', { cx: 1720, base: G, w: 360, flip: true }) +
+          A('xiaoche', { cx: 200, base: G, w: 340 }) + A('xiaofangche', { cx: 510, base: G, w: 340 }) + A('wajueji', { cx: 810, base: G, w: 320 }) +
+          A('kache', { cx: 1100, base: G, w: 270, flip: true }) + A('jingche', { cx: 1400, base: G, w: 300, flip: true }) +
+          A('huoche', { cx: 1720, base: G, w: 360, flip: true }) +
           picnic(960, 590) + S.heart(960, 120, 1)),
         note: '数一数：大树下面有几个人？'
       }

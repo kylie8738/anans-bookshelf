@@ -1,5 +1,6 @@
-/* 《山洞》 安安认字绘本 · 新词：山洞  (故事: docs/十个新故事.md 第 7 个)
-   婆婆、安安、玲玲。玲玲怕黑不敢进，安安有点怕，但还是第一个开进去。 */
+/* 《山洞》 可定制书架 · 新词：山洞  (故事: docs/十个新故事.md 第 7 个)
+   用到的车：挖掘机、小卡车、校车
+   {校}、{挖}、{卡}。{卡}怕黑不敢进，{挖}有点怕，但还是第一个开进去。 */
 (function () {
   const S = Scenes;
   const A = (key, o) => S.actor(key, o);
@@ -42,7 +43,7 @@
 
   // ---------- inside the tunnel ----------
   const ceilY = (x) => 96 + 16 * Math.sin(x / 120) + 9 * Math.sin(x / 47);
-  // dark (lit = false) or lit up by 婆婆's big lights (lit = true)
+  // dark (lit = false) or lit up by {校}'s big lights (lit = true)
   function inside(lit = false, extra = '') {
     const c = lit
       ? { wall: '#A8977F', far: '#6B5D4F', ceil: '#7E6E5C', floor: '#C6B393', rock: '#968570' }
@@ -54,9 +55,9 @@
       `<path d="M -20 -20 H 1940 L ${pts.reverse().join(' L ')} Z" fill="${c.ceil}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>` +
       S.flat(G, c.floor) + extra;
   }
-  // 婆婆's big lights: a beam from her lamp to the floor, and a glow on the lamp
+  // {校}'s big lights: a beam from her lamp to the floor, and a glow on the lamp
   const lights = (o, toX, top = 140, bottom = 700) => {
-    const l = S.at('popo', o, 'lamp');
+    const l = S.at('xiaoche', o, 'lamp');
     return `<path d="M ${l.x} ${l.y - 14} L ${toX} ${top} L ${toX} ${bottom} L ${l.x} ${l.y + 14} Z" fill="#FFF0B0" opacity=".42"/>` + `<circle cx="${l.x}" cy="${l.y}" r="46" fill="#FFF3B0" opacity=".6"/>`;
   };
   // little stones on the tunnel floor
@@ -73,122 +74,122 @@
 
   const book = {
     id: 'shandong',
-    title: '山洞', word: '山洞', sub: '安安和婆婆的故事　新词：山洞',
+    title: '山洞', word: '山洞', cars: ['wajueji', 'kache', 'xiaoche'], sub: '{挖}和{校}的故事　新词：山洞',
     cover: {
-      label: '一座绿绿的小山，山下有一个黑黑的山洞。婆婆校车、安安挖掘机和玲玲小卡车在山洞前面。',
+      label: '一座绿绿的小山，山下有一个黑黑的山洞。{校:车}、{挖:车}和{卡:车}在山洞前面。',
       scene: outside({ hx: 1560, rx: 520, ry: 420, mw: 340, mh: 320 },
         S.flowers(80, 380, G + 120, 3, 0.5) +
-        A('lingling', { cx: 240, base: G, w: 400 }) + A('anan', { cx: 680, base: G, w: 470 }) + A('popo', { cx: 1130, base: G, w: 520 })),
+        A('kache', { cx: 240, base: G, w: 400 }) + A('wajueji', { cx: 680, base: G, w: 470 }) + A('xiaoche', { cx: 1130, base: G, w: 520 })),
       note: '陪读提示：每次读到红色的“山洞”，指一指这两个字，再指一指画面里黑黑的山洞。'
     },
     pages: [
       {
-        lines: ['婆婆校车带大家去玩，', '前面有一个山洞。'],
-        label: '婆婆校车在前面开，安安和玲玲跟在后面。前面的小山下有一个山洞。',
+        lines: ['{校:车}带大家去玩，', '前面有一个山洞。'],
+        label: '{校:车}在前面开，{挖}和{卡}跟在后面。前面的小山下有一个山洞。',
         scene: outside({ hx: 1740, rx: 440, ry: 400, mw: 300, mh: 300 },
-          A('lingling', { cx: 230, base: G, w: 400 }) + A('anan', { cx: 690, base: G, w: 470 }) +
-          A('popo', { cx: 1190, base: G, w: 530 }) + S.motion(70, 420, 0, 3, 80)),
+          A('kache', { cx: 230, base: G, w: 400 }) + A('wajueji', { cx: 690, base: G, w: 470 }) +
+          A('xiaoche', { cx: 1190, base: G, w: 530 }) + S.motion(70, 420, 0, 3, 80)),
         note: '指一指：山洞在哪里？谁在最前面？'
       },
       {
         lines: ['山洞黑黑的，', '山洞长长的。'],
-        label: '大大的山洞口，里面黑黑的，一圈一圈往里面走，最里面有一个小小的亮点。安安看着，有点吃惊。',
+        label: '大大的山洞口，里面黑黑的，一圈一圈往里面走，最里面有一个小小的亮点。{挖}看着，有点吃惊。',
         scene: outside({ hx: 1080, rx: 1180, ry: 540, mx: 1150, mw: 600, mh: 480, deep: true, sun: false },
-          A('anan', { cx: 330, base: G, w: 520, expr: 'surprised' })),
+          A('wajueji', { cx: 330, base: G, w: 520, expr: 'surprised' })),
         note: '山洞里面那个小亮点是什么？（山洞的另一头）'
       },
       {
-        lines: ['玲玲停在山洞口，', '不敢进去。'],
-        label: '玲玲小卡车停在山洞口前面，有点担心。婆婆在后面等着。',
+        lines: ['{卡}停在山洞口，', '不敢进去。'],
+        label: '{卡:车}停在山洞口前面，有点担心。{校}在后面等着。',
         scene: outside({ hx: 1520, rx: 520, ry: 400, mw: 360, mh: 330 },
-          A('popo', { cx: 330, base: G, w: 520 }) + A('lingling', { cx: 920, base: G, w: 440, expr: 'worried' })),
-        note: '玲玲为什么停下来了？'
+          A('xiaoche', { cx: 330, base: G, w: 520 }) + A('kache', { cx: 920, base: G, w: 440, expr: 'worried' })),
+        note: '{卡}为什么停下来了？'
       },
       {
-        lines: ['叮铃铃……', '玲玲怕山洞。'],
-        label: '玲玲小声摇着铃铛，很害怕，在冒汗，后面是黑黑的山洞。',
+        lines: ['叮铃铃……', '{卡}怕山洞。'],
+        label: '{卡}小声摇着铃铛，很害怕，在冒汗，后面是黑黑的山洞。',
         scene: (() => {
-          const o = { cx: 760, base: G, w: 720, expr: 'worried' }, b = S.at('lingling', o, 'bell');
+          const o = { cx: 760, base: G, w: 720, expr: 'worried' }, b = S.at('kache', o, 'bell');
           return outside({ hx: 1620, rx: 480, ry: 400, mw: 340, mh: 320 },
-            A('lingling', o) + S.sfx('叮铃铃……', b.x - 250, b.y - 30, 76, -6) + S.sweat(b.x + 200, b.y + 40, 1.4) + S.sweat(b.x + 240, b.y + 90, 1));
+            A('kache', o) + S.sfx('叮铃铃……', b.x - 250, b.y - 30, 76, -6) + S.sweat(b.x + 200, b.y + 40, 1.4) + S.sweat(b.x + 240, b.y + 90, 1));
         })(),
         note: '小声读“叮铃铃……”，问一问：你怕黑吗？'
       },
       {
-        lines: ['安安说：“玲玲跟着哥哥，', '我先进山洞！”'],
-        label: '安安挖掘机转过来对着玲玲说话，笑着，很勇敢。玲玲看着哥哥。后面是山洞。',
+        lines: ['{挖}说：“玲玲跟着哥哥，', '我先进山洞！”'],
+        label: '{挖:车}转过来对着{卡}说话，笑着，很勇敢。{卡}看着{挖}。后面是山洞。',
         scene: outside({ hx: 1780, rx: 380, ry: 380, mw: 280, mh: 290 },
-          A('lingling', { cx: 450, base: G, w: 450, expr: 'worried' }) + A('anan', { cx: 1150, base: G, w: 560, flip: true })),
+          A('kache', { cx: 450, base: G, w: 450, expr: 'worried' }) + A('wajueji', { cx: 1150, base: G, w: 560, flip: true })),
         note: '安安是哥哥，他怎么照顾妹妹？'
       },
       {
-        lines: ['安安有一点点怕，', '可是他还是往前开。'],
-        label: '山洞里面黑黑的，安安挖掘机在冒汗，有一点点怕，但还在往前开。',
+        lines: ['{挖}有一点点怕，', '可是他还是往前开。'],
+        label: '山洞里面黑黑的，{挖:车}在冒汗，有一点点怕，但还在往前开。',
         scene: (() => {
-          const o = { cx: 960, base: G, w: 600, expr: 'worried' }, h = S.at('anan', o, 'hat');
-          return inside(false, A('anan', o) + S.motion(600, 400, 0, 3, 110) + S.sweat(h.x + 150, h.y + 40, 1.4) + S.sweat(h.x + 190, h.y + 90, 1));
+          const o = { cx: 960, base: G, w: 600, expr: 'worried' }, h = S.at('wajueji', o, 'hat');
+          return inside(false, A('wajueji', o) + S.motion(600, 400, 0, 3, 110) + S.sweat(h.x + 150, h.y + 40, 1.4) + S.sweat(h.x + 190, h.y + 90, 1));
         })(),
-        note: '安安怕，可是他停下来了吗？'
+        note: '{挖}怕，可是停下来了吗？'
       },
       {
-        lines: ['婆婆打开大灯，', '山洞亮起来了。'],
-        label: '婆婆校车打开大灯，一道亮光照进山洞，山洞变亮了，安安很开心。',
+        lines: ['{校}打开大灯，', '山洞亮起来了。'],
+        label: '{校:车}打开大灯，一道亮光照进山洞，山洞变亮了，{挖}很开心。',
         scene: (() => {
           const o = { cx: 420, base: G, w: 560 };
-          return inside(true, lights(o, 1940) + A('popo', o) + A('anan', { cx: 1300, base: G, w: 520 }));
+          return inside(true, lights(o, 1940) + A('xiaoche', o) + A('wajueji', { cx: 1300, base: G, w: 520 }));
         })(),
-        note: '指一指婆婆的大灯，灯光照到了哪里？'
+        note: '指一指{校}的大灯，灯光照到了哪里？'
       },
       {
         lines: ['山洞里有小石头，', '还有一闪一闪的小水滴。'],
-        label: '亮亮的山洞里，地上有几块小石头，山洞顶上挂着一闪一闪的小水滴。安安看得很吃惊。',
+        label: '亮亮的山洞里，地上有几块小石头，山洞顶上挂着一闪一闪的小水滴。{挖}看得很吃惊。',
         scene: (() => {
           const o = { cx: 320, base: G, w: 520 };
           return inside(true, lights(o, 1940) + stones([[1290, 0.7], [1480, 0.5], [1650, 0.8], [1830, 0.55]]) +
-            drips([1240, 1420, 1600, 1780], 1.7) + A('popo', o) + A('anan', { cx: 900, base: G, w: 500, expr: 'surprised' }));
+            drips([1240, 1420, 1600, 1780], 1.7) + A('xiaoche', o) + A('wajueji', { cx: 900, base: G, w: 500, expr: 'surprised' }));
         })(),
         note: '数一数：有几块小石头？几颗小水滴？'
       },
       {
         lines: ['咚，咚，咚，', '山洞里有回声！'],
-        label: '安安用铲斗敲一敲地，“咚”！山洞里传来一个比一个小的“咚，咚”。',
+        label: '{挖}用铲斗敲一敲地，“咚”！山洞里传来一个比一个小的“咚，咚”。',
         scene: (() => {
-          const o = { cx: 300, base: G, w: 520 }, a = { cx: 880, base: G, w: 540 }, b = S.at('anan', a, 'bucketBottom');
-          return inside(true, lights(o, 1940) + A('popo', o) + A('anan', a) + knock(b.x, b.y - 30) +
+          const o = { cx: 300, base: G, w: 520 }, a = { cx: 880, base: G, w: 540 }, b = S.at('wajueji', a, 'bucketBottom');
+          return inside(true, lights(o, 1940) + A('xiaoche', o) + A('wajueji', a) + knock(b.x, b.y - 30) +
             S.sfx('咚', b.x + 160, b.y - 10, 104, -6) + S.sfx('咚', b.x + 360, b.y - 150, 84, 4, ECHO) + S.sfx('咚', b.x + 560, b.y - 260, 64, -4, '#A0968E'));
         })(),
         note: '一起学回声：大声说“咚”，再小声说“咚”，再更小声。'
       },
       {
-        lines: ['玲玲也进来了，叮铃铃，', '山洞也说叮铃铃！'],
-        label: '玲玲从亮亮的山洞口开进来，开心地摇铃。安安和婆婆在前面回头看她，婆婆的灯照着她。山洞里传来小小的“叮铃铃”。',
+        lines: ['{卡}也进来了，叮铃铃，', '山洞也说叮铃铃！'],
+        label: '{卡}从亮亮的山洞口开进来，开心地摇铃。{挖}和{校}在前面回头看，{校}的灯照着{卡}。山洞里传来小小的“叮铃铃”。',
         scene: (() => {
-          const l = { cx: 500, base: G, w: 430 }, p = { cx: 1620, base: G, w: 540, flip: true }, b = S.at('lingling', l, 'bell');
+          const l = { cx: 500, base: G, w: 430 }, p = { cx: 1620, base: G, w: 540, flip: true }, b = S.at('kache', l, 'bell');
           const door = `<path d="${arch(130, 300, 330)}" fill="#D8EEF7" stroke="${INK}" stroke-width="8"/>` +
             `<path d="M -20 ${G - 40} H 280 V ${G} H -20 Z" fill="#8CCB5E"/>` + `<path d="${arch(130, 300, 330)}" fill="none" stroke="${INK}" stroke-width="8"/>`;
-          return inside(true, lights(p, -20, 160, 700) + door + A('lingling', l) + A('anan', { cx: 1070, base: G, w: 480, flip: true }) + A('popo', p) +
+          return inside(true, lights(p, -20, 160, 700) + door + A('kache', l) + A('wajueji', { cx: 1070, base: G, w: 480, flip: true }) + A('xiaoche', p) +
             S.sfx('叮铃铃！', b.x - 40, b.y - 70, 78, -6) + S.sfx('叮铃铃', 1150, 200, 60, 4, ECHO) + S.sfx('叮铃铃', 1560, 190, 46, -3, '#A0968E'));
         })(),
         note: '先大声“叮铃铃”，再小声学山洞说“叮铃铃”。'
       },
       {
         lines: ['出山洞啦！', '外面有一大片花。'],
-        label: '大家从山洞里开出来，安安在最前面，外面是一大片开心的小花。',
+        label: '大家从山洞里开出来，{挖}在最前面，外面是一大片开心的小花。',
         scene: outside({ hx: 120, rx: 520, ry: 400, mx: 250, mw: 300, mh: 300 },
           S.flowers(900, 1890, G, 8, 0.62) +
-          A('lingling', { cx: 640, base: G, w: 390 }) + A('popo', { cx: 1100, base: G, w: 520 }) + A('anan', { cx: 1640, base: G, w: 480 }) +
+          A('kache', { cx: 640, base: G, w: 390 }) + A('xiaoche', { cx: 1100, base: G, w: 520 }) + A('wajueji', { cx: 1640, base: G, w: 480 }) +
           S.flowers(470, 1880, 690, 12, 0.5)),
         note: '花是什么颜色的？找一找红花、黄花、紫花。'
       },
       {
-        lines: ['婆婆笑了：', '“安安是勇敢的哥哥。”'],
-        label: '花丛里，婆婆校车笑着对安安说话，安安很开心，玲玲在旁边，大家头上有爱心。',
+        lines: ['{校}笑了：', '“安安是勇敢的哥哥。”'],
+        label: '花丛里，{校:车}笑着对{挖}说话，{挖}很开心，{卡}在旁边，大家头上有爱心。',
         scene: S.sky() + S.sun(1780, 100, 52) + S.cloud(900, 90, 0.8) + S.flat(G) +
           S.flowers(40, 1880, G, 10, 0.6) +
-          A('popo', { cx: 470, base: G, w: 600 }) + A('anan', { cx: 1170, base: G, w: 540, flip: true }) + A('lingling', { cx: 1660, base: G, w: 440, flip: true }) +
+          A('xiaoche', { cx: 470, base: G, w: 600 }) + A('wajueji', { cx: 1170, base: G, w: 540, flip: true }) + A('kache', { cx: 1660, base: G, w: 440, flip: true }) +
           S.heart(830, 200, 1.2) + S.heart(1430, 150, 0.9) +
           S.flowers(60, 1880, 690, 13, 0.5),
-        note: '安安哪里勇敢？请孩子说一说。'
+        note: '{挖}哪里勇敢？请孩子说一说。'
       }
     ],
     card: {

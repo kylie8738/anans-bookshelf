@@ -13,7 +13,7 @@
 .page .sub { font-size: 40px; font-weight: 500; line-height: 1.4; text-align: center; color: #4A443D; margin: 8px 0 0; }
 .page.card { background: #FFD34E; }
 .page.card .pic { position: absolute; left: 160px; top: 230px; width: 620px; height: 620px; }
-.page.card .word { position: absolute; left: 860px; top: 150px; width: 960px; font-size: 520px; font-weight: 900; line-height: 1; margin: 0; text-align: center; }
+.page.card .word { position: absolute; left: 860px; top: 150px; width: 960px; font-size: 520px; font-weight: 900; line-height: 1; margin: 0; text-align: center; white-space: nowrap; overflow-wrap: normal; word-break: keep-all; }
 .page.card .word.two { font-size: 400px; top: 210px; }
 .page.card .ask { position: absolute; left: 860px; top: 760px; width: 960px; font-size: 48px; font-weight: 500; line-height: 1.4; text-align: center; margin: 0; }
 .note { display: none; }

@@ -22,7 +22,7 @@
   header .in { max-width: 1240px; margin: 0 auto; padding: 18px 20px 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.05; font-weight: 900; margin: 0 0 18px; }
   .cast { display: flex; align-items: flex-end; gap: 4px; margin-bottom: -6px; }
-  .cast svg { width: clamp(56px, 9.5vw, 120px); height: auto; display: block; }
+  .cast svg { width: clamp(40px, 8vw, 104px); height: auto; display: block; }
   main { max-width: 1240px; margin: 0 auto; padding: 28px 20px 48px; }
   #shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
   .book { display: block; position: relative; text-decoration: none; color: #262320; background: var(--card);
@@ -41,9 +41,20 @@
 <body>
 <header><div class="in"><h1>安安的书架</h1><div class="cast" id="cast"></div></div></header>
 <main><div id="shelf"></div></main>
+<script src="lib/family.js"></script>
 <script src="lib/characters.js"></script>
 <script src="lib/scenes.js"></script>
 <script src="lib/book.js"></script>
+<script src="books/16-zheshi/story.js"></script>
+<script src="books/17-yi/story.js"></script>
+<script src="books/18-er/story.js"></script>
+<script src="books/19-shou/story.js"></script>
+<script src="books/20-yun/story.js"></script>
+<script src="books/21-xiaogou/story.js"></script>
+<script src="books/22-qiu/story.js"></script>
+<script src="books/23-kan/story.js"></script>
+<script src="books/24-nihao/story.js"></script>
+<script src="books/25-zou/story.js"></script>
 <script src="books/01-shang/story.js"></script>
 <script src="books/12-shandong/story.js"></script>
 <script src="books/13-huijia/story.js"></script>
@@ -61,7 +72,7 @@
 <script src="books/15-dashu/story.js"></script>
 <script>
 {
-  document.getElementById('cast').innerHTML = ['anan', 'lingling', 'guigui', 'yunyun', 'popo', 'yeye']
+  document.getElementById('cast').innerHTML = Family.CARS.map(c => c.key)
     .map(k => Cars.draw(k, { width: 130 })).join('');
   Book.start({ shelf: true });
 }
