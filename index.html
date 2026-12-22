@@ -77,6 +77,14 @@
   Book.start({ shelf: true });
 }
 </script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+<script>
+if ('serviceWorker' in navigator) {
+  // when a new version has been downloaded, show it right away (not on the next visit); never on the very first install
+  const had = !!navigator.serviceWorker.controller;
+  let done = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !done) { done = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
 </body>
 </html>
